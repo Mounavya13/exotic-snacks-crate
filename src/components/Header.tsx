@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { collectionNav } from '../data/categories'
 import { media } from '../data/site'
 import { useCart } from '../cart'
+import { getMotionState, subscribeMotionChange } from '../motionPreference'
 import { SearchSuggestions } from './SearchSuggestions'
 
 export function Header() {
@@ -22,12 +23,11 @@ export function Header() {
 
   useEffect(() => {
     const mark = brandmark.current
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
     const update = () => {
       frame = 0
       const distance = Math.max(0, window.scrollY)
-      const compact = reducedMotion.matches ? Number(distance > 28) : Math.min(1, distance / 156)
+      const compact = getMotionState().effectiveReduced ? Number(distance > 28) : Math.min(1, distance / 156)
       mark?.style.setProperty('--logo-oversize', isHome ? String((1 - compact) ** 1.25) : '0')
       setScrolled(isHome && distance > 28)
     }
@@ -36,11 +36,11 @@ export function Header() {
     // Scroll restoration can run after this header renders on a route change.
     schedule()
     if (isHome) window.addEventListener('scroll', schedule, { passive: true })
-    reducedMotion.addEventListener('change', schedule)
+    const unsubscribe = subscribeMotionChange(schedule)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', schedule)
-      reducedMotion.removeEventListener('change', schedule)
+      unsubscribe()
     }
   }, [isHome])
 

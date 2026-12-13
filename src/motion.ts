@@ -28,6 +28,7 @@ export function startMotion(root: HTMLElement) {
     let requested = false
     let idle: number | undefined
     let timeline: gsap.core.Timeline | undefined
+    let fallback2DMotion: gsap.Context | undefined
     let currentCaption = -1
     const distance = () => Math.round(innerHeight * (size === 'desktop' ? 2.14 : size === 'tablet' ? 1.25 : .82))
 
@@ -74,16 +75,45 @@ export function startMotion(root: HTMLElement) {
         .to(select('.hero-copy'), { y: -13, duration: .05, ease: 'none' }, .95)
     }, hero)
 
-    function fallback() {
+    function bind2DFallback() {
+      if (fallback2DMotion || !timeline) return
+      fallback2DMotion = gsap.context(() => {
+        const snacks = select('.hero-snack') as HTMLElement[]
+        const spreads = [
+          { x: -34, y: -42, r: -10 },
+          { x: -8, y: -56, r: 8 },
+          { x: 32, y: -38, r: 12 },
+          { x: 22, y: -48, r: -7 },
+          { x: 36, y: -18, r: 11 },
+          { x: -24, y: -46, r: -12 },
+        ]
+        timeline!.to(select('.hero-mascot'), { y: -14, scale: 1.06, rotation: 3, duration: 0.45, ease: 'power1.inOut' }, 0.15)
+        timeline!.to(select('.orbit-a'), { rotation: 18, scale: 1.07, duration: 0.75, ease: 'none' }, 0.1)
+        timeline!.to(select('.orbit-b'), { rotation: -22, scale: 1.05, duration: 0.75, ease: 'none' }, 0.1)
+        snacks.forEach((snack, index) => {
+          const d = spreads[index % spreads.length]
+          timeline!.to(snack, {
+            xPercent: d.x,
+            yPercent: d.y,
+            rotation: d.r,
+            scale: 1.08,
+            duration: 0.46,
+            ease: 'power2.out',
+          }, 0.34 + index * 0.03)
+        })
+      }, stage)
+    }
+
+    function fallback(reason?: unknown) {
+      if (import.meta.env.DEV && reason) {
+        console.warn('[hero] WebGL unavailable, activating scroll-driven 2D fallback:', reason)
+      }
       controller.abort()
-      delete stage.dataset.renderer
       scene?.dispose()
       scene = undefined
-      heroMotion.revert()
-      timeline = undefined
-      currentCaption = -1
-      if (captionsHost) captionsHost.dataset.active = '-1'
       stage.dataset.renderer = 'fallback'
+      // Keep pinned ScrollTrigger choreography alive with lightweight 2D product motion
+      bind2DFallback()
       ScrollTrigger.refresh()
     }
 
@@ -92,15 +122,17 @@ export function startMotion(root: HTMLElement) {
       requested = true
       void import('./hero/scene').then(async ({ mountCrateScene }) => {
         if (controller.signal.aborted) return
-        const result = await mountCrateScene(stage, size, controller.signal, fallback)
+        const result = await mountCrateScene(stage, size, controller.signal, () => fallback('WebGL context lost'))
         if (controller.signal.aborted) { result?.dispose(); return }
-        if (!result) { fallback(); return }
+        if (!result) { fallback('WebGL context unavailable'); return }
         scene = result
         scene.setVisible(visible)
         const p = timeline?.progress() ?? 0
         scene.seek(p)
         syncCaption(p)
-      }).catch(() => { if (!controller.signal.aborted) fallback() })
+      }).catch((err) => {
+        if (!controller.signal.aborted) fallback(err)
+      })
     }
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -108,8 +140,8 @@ export function startMotion(root: HTMLElement) {
       scene?.setVisible(visible)
       if (visible && !requested && idle === undefined) {
         idle = window.requestIdleCallback
-          ? window.requestIdleCallback(() => { idle = undefined; requestScene() }, { timeout: 480 })
-          : window.setTimeout(() => { idle = undefined; requestScene() }, 32)
+          ? window.requestIdleCallback(() => { idle = undefined; requestScene() }, { timeout: 420 })
+          : window.setTimeout(() => { idle = undefined; requestScene() }, 24)
       }
     })
     observer.observe(hero)
@@ -135,6 +167,8 @@ export function startMotion(root: HTMLElement) {
       }
       observer.disconnect()
       window.removeEventListener('scroll', requestScene)
+      fallback2DMotion?.revert()
+      heroMotion.revert()
       scene?.dispose()
       delete stage.dataset.renderer
     }

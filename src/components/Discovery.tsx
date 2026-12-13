@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Boxes, Sparkle } from 'lucide-reac
 import { Link } from 'react-router'
 import { categories, categoryArtwork, categoryFor, productImage, products, productsBySlug } from '../data/catalog'
 import type { CollectionId } from '../data/catalog'
+import { getMotionState } from '../motionPreference'
 import { ProductCard } from './ProductCard'
 
 export function CollectionDiscovery() {
@@ -64,7 +65,7 @@ export function ProductShowcase() {
 
   function page(direction: number) {
     const row = track.current!
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    const motion = getMotionState().effectiveReduced ? 'instant' : 'smooth'
     row.scrollBy({ left: row.clientWidth * direction * 0.88, behavior: motion })
   }
 

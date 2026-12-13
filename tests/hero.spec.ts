@@ -172,7 +172,14 @@ test('footer mascot walks along top boundary, sits on edge with legs hanging, an
   const mascot = page.locator('.living-mascot--footer-edge')
   await expect(mascot).toHaveAttribute('data-mascot-phase', 'waiting')
   await page.locator('.site-footer').scrollIntoViewIfNeeded()
-  await expect(mascot).toHaveAttribute('data-mascot-phase', /walking|sitting|waving|settled/)
+  await expect(mascot).toHaveAttribute('data-mascot-phase', 'walking')
+  const walkX1 = (await mascot.boundingBox())!.x
+  await page.waitForTimeout(550)
+  await page.screenshot({ path: `${evidence}/footer-walking.jpg`, quality: 88 })
+  const walkX2 = (await mascot.boundingBox())!.x
+  expect(walkX2).toBeGreaterThan(walkX1 + 80)
+  await expect(mascot).toHaveAttribute('data-mascot-phase', /sitting|waving/, { timeout: 4000 })
+  await page.screenshot({ path: `${evidence}/footer-sitting-transition.jpg`, quality: 88 })
   await expect(mascot).toHaveAttribute('data-mascot-phase', 'settled', { timeout: 6000 })
 
   const metrics = await page.evaluate(() => {
@@ -203,10 +210,40 @@ test('footer mascot walks along top boundary, sits on edge with legs hanging, an
 
   await page.screenshot({ path: `${evidence}/footer-sitting.jpg`, quality: 89 })
 
-  // Reduced-motion renders static sitting pose immediately
+  // Reduced-motion renders static sitting pose immediately and offers optional animation opt-in
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
   await expect(page.locator('.living-mascot--footer-edge')).toHaveAttribute('data-mascot-phase', 'settled')
+  const toggle = page.getByRole('button', { name: /Enable animations/ })
+  await expect(toggle).toBeVisible()
+  await toggle.click()
+  await expect(page.locator('.pin-spacer > .hero')).toHaveCount(1)
+  await expect(page.locator(stage)).toHaveAttribute('data-renderer', 'webgl')
+  await expect(page.locator('.marquee-track')).not.toHaveCSS('animation-name', 'none')
+  await page.locator('.site-footer').scrollIntoViewIfNeeded()
+  await expect(page.locator('.living-mascot--footer-edge')).toHaveAttribute('data-mascot-phase', /walking|sitting|waving|settled/)
+})
+
+test('marquee animates continuously when visible and respects pause toggle and reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await pinDistance(page)
+  const marquee = page.locator('.marquee')
+  await marquee.scrollIntoViewIfNeeded()
+  await expect(marquee).toHaveAttribute('data-paused', 'false')
+  const track = page.locator('.marquee-track')
+  const t1 = await track.evaluate((el) => getComputedStyle(el).transform)
+  await page.waitForTimeout(450)
+  const t2 = await track.evaluate((el) => getComputedStyle(el).transform)
+  expect(t2).not.toBe(t1)
+
+  await page.getByRole('button', { name: 'Pause marquee' }).click()
+  await expect(marquee).toHaveAttribute('data-paused', 'true')
+  await page.getByRole('button', { name: 'Play marquee' }).click()
+  await expect(marquee).toHaveAttribute('data-paused', 'false')
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(track).toHaveCSS('animation-name', 'none')
 })
 
 test('mobile scrubs independently and reduced motion restores the static frame', async ({ page }) => {
@@ -276,25 +313,32 @@ test('tablet framing survives a resize without leaving a second pinned scene', a
   await page.screenshot({ path: `${evidence}/tablet-cinematic.jpg`, quality: 88 })
 })
 
-test('a browser without WebGL receives the complete static artwork', async ({ page }) => {
+test('a browser without WebGL receives scroll-driven 2D fallback in normal motion and static artwork in reduced motion', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, attributes?: unknown) {
-      if (kind === 'webgl2') return null
+      if (kind === 'webgl2' || kind === 'webgl') return null
       return Reflect.apply(original, this, [kind, attributes])
     } as typeof original
   })
   const errors = watchErrors(page)
   await page.goto('/')
   await expect(page.locator(stage)).toHaveAttribute('data-renderer', 'fallback')
-  await expect(page.locator('.pin-spacer')).toHaveCount(0)
+  await expect(page.locator('.pin-spacer > .hero')).toHaveCount(1)
   await expect(page.locator(canvas)).toHaveCount(0)
   await expect(page.locator('.hero-mascot')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Explore collections' })).toBeVisible()
+  const before = await page.locator('.snack--chips').evaluate((el) => getComputedStyle(el).transform)
+  await seek(page, 1200)
+  const after = await page.locator('.snack--chips').evaluate((el) => getComputedStyle(el).transform)
+  expect(after).not.toBe(before)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.pin-spacer')).toHaveCount(0)
   expect(errors).toEqual([])
 })
 
-test('losing the graphics context restores the static hero and releases the pin', async ({ page }) => {
+test('losing the graphics context restores the 2D hero fallback seamlessly', async ({ page }) => {
   await page.goto('/')
   const distance = await pinDistance(page)
   await progressAt(page, distance, .40)
@@ -303,6 +347,5 @@ test('losing the graphics context restores the static hero and releases the pin'
   })
   await expect(page.locator(stage)).toHaveAttribute('data-renderer', 'fallback')
   await expect(page.locator(canvas)).toHaveCount(0)
-  await expect(page.locator('.pin-spacer')).toHaveCount(0)
   await expect(page.locator('.hero-mascot')).toBeVisible()
 })

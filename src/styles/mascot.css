@@ -224,13 +224,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .living-mascot *, .living-mascot {
+  :root:not([data-motion='full']) .living-mascot *,
+  :root:not([data-motion='full']) .living-mascot {
     animation: none !important;
     transition: none !important;
   }
-  .living-mascot--empty .mascot-crate,
-  .living-mascot--lost .mascot-arm--left,
-  .living-mascot--footer-edge[data-mascot-phase='settled'] {
+  :root:not([data-motion='full']) .living-mascot--empty .mascot-crate,
+  :root:not([data-motion='full']) .living-mascot--lost .mascot-arm--left,
+  :root:not([data-motion='full']) .living-mascot--footer-edge[data-mascot-phase='settled'] {
     opacity: 1;
   }
 }

@@ -39,7 +39,7 @@ export async function mountCrateScene(
     stencil: false,
     powerPreference: 'low-power',
   }
-  const context = canvas.getContext('webgl2', options)
+  const context = canvas.getContext('webgl2', options) || canvas.getContext('webgl', options)
   if (!context) return undefined
   const renderer = new WebGLRenderer({ canvas, context, ...options })
   renderer.setClearColor(0, 0)
@@ -81,10 +81,16 @@ export async function mountCrateScene(
 
   async function textureAt(url: string) {
     const response = await fetch(url, { signal })
-    if (!response.ok) throw new Error('Hero texture could not be loaded.')
-    const bitmap = await createImageBitmap(await response.blob(), {
-      imageOrientation: 'flipY', colorSpaceConversion: 'none', premultiplyAlpha: 'none',
-    })
+    if (!response.ok) throw new Error(`Hero texture could not be loaded: ${url}`)
+    const blob = await response.blob()
+    let bitmap: ImageBitmap
+    try {
+      bitmap = await createImageBitmap(blob, {
+        imageOrientation: 'flipY', colorSpaceConversion: 'none', premultiplyAlpha: 'none',
+      })
+    } catch {
+      bitmap = await createImageBitmap(blob)
+    }
     if (signal.aborted) {
       bitmap.close()
       throw signal.reason

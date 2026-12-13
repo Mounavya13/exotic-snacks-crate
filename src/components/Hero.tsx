@@ -3,8 +3,22 @@ import { ArrowDown, ArrowUpRight, Globe2, Pause, Play, Sparkle } from 'lucide-re
 import { Link } from 'react-router'
 import { media } from '../data/site'
 import { heroProductImage, heroProducts } from '../hero/assets'
+import { getMotionState, setMotionOverride, subscribeMotionChange } from '../motionPreference'
+import type { MotionState } from '../motionPreference'
 
 export function Hero() {
+  const [motionState, setMotionState] = useState<MotionState>({
+    osReduced: false,
+    overrideFull: false,
+    effectiveReduced: false,
+  })
+
+  useEffect(() => {
+    const sync = () => setMotionState(getMotionState())
+    sync()
+    return subscribeMotionChange(sync)
+  }, [])
+
   return <section id="top" className="hero" aria-labelledby="hero-title">
     <div className="hero-sky" aria-hidden="true" />
     <div className="hero-glow" aria-hidden="true" />
@@ -54,6 +68,18 @@ export function Hero() {
     <div className="hero-bottom shell">
       <a href="#collections"><ArrowDown size={18} /><span>Scroll to explore</span></a>
       <span className="hero-bottom-rule" aria-hidden="true"><span /></span>
+      {motionState.osReduced && (
+        <button
+          type="button"
+          className="motion-toggle"
+          aria-pressed={motionState.overrideFull}
+          aria-label={motionState.overrideFull ? 'Animations enabled. Pause animations' : 'System reduced motion active. Enable animations'}
+          title="System reduced motion is active. Toggle page animations."
+          onClick={() => setMotionOverride(!motionState.overrideFull)}
+        >
+          {motionState.overrideFull ? 'Pause animations' : 'Enable animations'}
+        </button>
+      )}
     </div>
   </section>
 }
@@ -62,15 +88,26 @@ const marquee = ['Global flavors', 'Rare finds', 'Exotic snacks', 'Limited editi
 
 export function Marquee() {
   const [paused, setPaused] = useState(false)
-  const [inView, setInView] = useState(false)
+  const [inView, setInView] = useState(true)
+  const [reduced, setReduced] = useState(false)
   const rail = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting))
-    if (rail.current) observer.observe(rail.current)
+    const sync = () => setReduced(getMotionState().effectiveReduced)
+    sync()
+    return subscribeMotionChange(sync)
+  }, [])
+  useEffect(() => {
+    const node = rail.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '140px 0px', threshold: 0.01 },
+    )
+    observer.observe(node)
     return () => observer.disconnect()
   }, [])
 
-  return <div className="marquee" ref={rail} data-paused={paused || !inView}>
+  return <div className="marquee" ref={rail} data-paused={paused || !inView || reduced}>
     <p className="sr-only">{marquee.join(', ')}</p>
     <div className="marquee-track" aria-hidden="true">
       {[0, 1, 2, 3].map((item) => <span className="marquee-set" key={item}>

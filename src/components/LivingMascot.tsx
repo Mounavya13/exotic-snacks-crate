@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { getMotionState, subscribeMotionChange } from '../motionPreference'
 
 export type MascotPoseKind = 'empty' | 'lost' | 'footer-edge'
 export type MascotSize = 'sm' | 'md' | 'lg'
@@ -19,43 +20,58 @@ export function LivingMascot({ pose = 'footer-edge', size = 'md', className = ''
     const node = hostRef.current
     if (!node) return
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (reduced.matches) {
-      setPhase('settled')
-      return
-    }
-
+    let observer: IntersectionObserver | undefined
     let triggered = false
+    let rafA = 0
+    let rafB = 0
     const timers: number[] = []
-    const isMobile = window.matchMedia('(max-width: 760px)').matches
-    const walkMs = isMobile ? 1400 : 2200
+    const target = node.closest('footer') ?? node
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || triggered) return
-        triggered = true
-        observer.disconnect()
-        setPhase('walking')
-        timers.push(window.setTimeout(() => setPhase('sitting'), walkMs))
-        timers.push(window.setTimeout(() => setPhase('waving'), walkMs + 420))
-        timers.push(window.setTimeout(() => setPhase('settled'), walkMs + 1820))
-      },
-      { threshold: 0.08 },
-    )
-    observer.observe(node.parentElement ?? node)
-
-    const onReduceChange = () => {
-      if (reduced.matches) {
-        for (const id of timers) window.clearTimeout(id)
-        setPhase('settled')
-      }
+    function clearPlayback() {
+      observer?.disconnect()
+      observer = undefined
+      window.cancelAnimationFrame(rafA)
+      window.cancelAnimationFrame(rafB)
+      while (timers.length) window.clearTimeout(timers.pop())
     }
-    reduced.addEventListener('change', onReduceChange)
+
+    function startSequence() {
+      clearPlayback()
+      if (getMotionState().effectiveReduced) {
+        setPhase('settled')
+        return
+      }
+      triggered = false
+      setPhase('waiting')
+      const isMobile = window.matchMedia('(max-width: 760px)').matches
+      const walkMs = isMobile ? 1400 : 2200
+
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting || triggered) return
+          triggered = true
+          observer?.disconnect()
+          // Double-RAF guarantees initial 'waiting' left position commits before CSS walk transition
+          rafA = window.requestAnimationFrame(() => {
+            rafB = window.requestAnimationFrame(() => {
+              setPhase('walking')
+              timers.push(window.setTimeout(() => setPhase('sitting'), walkMs))
+              timers.push(window.setTimeout(() => setPhase('waving'), walkMs + 550))
+              timers.push(window.setTimeout(() => setPhase('settled'), walkMs + 1950))
+            })
+          })
+        },
+        { threshold: 0.12 },
+      )
+      observer.observe(target)
+    }
+
+    startSequence()
+    const unsubscribe = subscribeMotionChange(startSequence)
 
     return () => {
-      observer.disconnect()
-      reduced.removeEventListener('change', onReduceChange)
-      for (const id of timers) window.clearTimeout(id)
+      clearPlayback()
+      unsubscribe()
     }
   }, [pose])
 
