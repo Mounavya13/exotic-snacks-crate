@@ -2,8 +2,11 @@ node_modules/
 dist/
 playwright-report/
 test-results/
+.vercel/
 .env
 .env.local
+.env.*
+*.log
 docs/screenshots/final/*.webm
 docs/final-lighthouse-*.json
 docs/phase3-lighthouse-*.json
