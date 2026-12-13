@@ -115,7 +115,7 @@ test('Phase 3 desktop hero pins, progresses, displays minimal captions, reverses
     await progressAt(page, distance, percentage / 100)
     if (percentage < 100) expect(Math.abs(await heroTop(page))).toBeLessThan(3)
     await page.screenshot({ path: `${evidence}/progress-${String(percentage).padStart(3, '0')}.jpg`, quality: 89 })
-    if ([0, 25, 55, 85].includes(percentage)) frames.set(percentage, await page.locator(canvas).screenshot())
+    if ([0, 25, 55, 85].includes(percentage)) frames.set(percentage, await page.locator(stage).screenshot())
   }
 
   await expect(page.locator('.hero-reveal')).toHaveCSS('opacity', '1')
@@ -210,11 +210,10 @@ test('footer mascot walks along top boundary, sits on edge with legs hanging, an
 
   await page.screenshot({ path: `${evidence}/footer-sitting.jpg`, quality: 89 })
 
-  // Reduced-motion renders static sitting pose immediately and offers optional animation opt-in
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.reload()
+  // Pausing animations renders static sitting pose and resumes immediately when re-enabled
+  await page.getByRole('button', { name: 'Pause animations' }).click()
   await expect(page.locator('.living-mascot--footer-edge')).toHaveAttribute('data-mascot-phase', 'settled')
-  const toggle = page.getByRole('button', { name: /Enable animations/ })
+  const toggle = page.getByRole('button', { name: /Resume animations/ })
   await expect(toggle).toBeVisible()
   await toggle.click()
   await expect(page.locator('.pin-spacer > .hero')).toHaveCount(1)
@@ -242,8 +241,10 @@ test('marquee animates continuously when visible and respects pause toggle and r
   await page.getByRole('button', { name: 'Play marquee' }).click()
   await expect(marquee).toHaveAttribute('data-paused', 'false')
 
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.getByRole('button', { name: 'Pause animations' }).click()
   await expect(track).toHaveCSS('animation-name', 'none')
+  await page.getByRole('button', { name: /Resume animations/ }).click()
+  await expect(track).not.toHaveCSS('animation-name', 'none')
 })
 
 test('mobile scrubs independently and reduced motion restores the static frame', async ({ page }) => {
@@ -254,10 +255,10 @@ test('mobile scrubs independently and reduced motion restores the static frame',
   expect(distance).toBeGreaterThan(400)
   expect(distance).toBeLessThan(800)
   await expect.poll(() => logoWidth(page)).toBeCloseTo(86.4, 0)
-  const initial = await page.locator(canvas).screenshot()
+  const initial = await page.locator(stage).screenshot()
   await progressAt(page, distance, .85)
   expect(Math.abs(await heroTop(page))).toBeLessThan(3)
-  expect(await pixelChange(initial, await page.locator(canvas).screenshot())).toBeGreaterThan(.09)
+  expect(await pixelChange(initial, await page.locator(stage).screenshot())).toBeGreaterThan(.09)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
   await expect.poll(() => logoWidth(page)).toBeCloseTo(48, 0)
   await mkdir(evidence, { recursive: true })
@@ -265,8 +266,8 @@ test('mobile scrubs independently and reduced motion restores the static frame',
 
   await progressAt(page, distance, 0)
   await expect.poll(() => logoWidth(page)).toBeCloseTo(86.4, 0)
-  expect(await pixelChange(initial, await page.locator(canvas).screenshot())).toBeLessThan(.025)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect(await pixelChange(initial, await page.locator(stage).screenshot())).toBeLessThan(.025)
+  await page.getByRole('button', { name: 'Pause animations' }).click()
   await expect(page.locator('.pin-spacer')).toHaveCount(0)
   await expect(page.locator(canvas)).toHaveCount(0)
   await expect(page.locator('.marquee-track')).toHaveCSS('animation-name', 'none')
@@ -333,7 +334,7 @@ test('a browser without WebGL receives scroll-driven 2D fallback in normal motio
   const after = await page.locator('.snack--chips').evaluate((el) => getComputedStyle(el).transform)
   expect(after).not.toBe(before)
 
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.getByRole('button', { name: 'Pause animations' }).click()
   await expect(page.locator('.pin-spacer')).toHaveCount(0)
   expect(errors).toEqual([])
 })

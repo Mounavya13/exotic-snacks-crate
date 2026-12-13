@@ -3,13 +3,13 @@ import { ArrowDown, ArrowUpRight, Globe2, Pause, Play, Sparkle } from 'lucide-re
 import { Link } from 'react-router'
 import { media } from '../data/site'
 import { heroProductImage, heroProducts } from '../hero/assets'
-import { getMotionState, setMotionOverride, subscribeMotionChange } from '../motionPreference'
+import { getMotionState, setMotionPaused, subscribeMotionChange } from '../motionPreference'
 import type { MotionState } from '../motionPreference'
 
 export function Hero() {
   const [motionState, setMotionState] = useState<MotionState>({
     osReduced: false,
-    overrideFull: false,
+    pausedByUser: false,
     effectiveReduced: false,
   })
 
@@ -68,18 +68,16 @@ export function Hero() {
     <div className="hero-bottom shell">
       <a href="#collections"><ArrowDown size={18} /><span>Scroll to explore</span></a>
       <span className="hero-bottom-rule" aria-hidden="true"><span /></span>
-      {motionState.osReduced && (
-        <button
-          type="button"
-          className="motion-toggle"
-          aria-pressed={motionState.overrideFull}
-          aria-label={motionState.overrideFull ? 'Animations enabled. Pause animations' : 'System reduced motion active. Enable animations'}
-          title="System reduced motion is active. Toggle page animations."
-          onClick={() => setMotionOverride(!motionState.overrideFull)}
-        >
-          {motionState.overrideFull ? 'Pause animations' : 'Enable animations'}
-        </button>
-      )}
+      <button
+        type="button"
+        className="motion-toggle"
+        aria-pressed={motionState.pausedByUser}
+        aria-label={motionState.pausedByUser ? 'Animations paused. Resume animations' : 'Pause animations'}
+        title={motionState.pausedByUser ? 'Resume page animations' : 'Pause page animations'}
+        onClick={() => setMotionPaused(!motionState.pausedByUser)}
+      >
+        {motionState.pausedByUser ? 'Resume animations' : 'Pause animations'}
+      </button>
     </div>
   </section>
 }

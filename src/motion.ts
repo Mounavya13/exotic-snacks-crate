@@ -42,10 +42,17 @@ export function startMotion(root: HTMLElement) {
       })
     }
 
+    function syncStageMix(progress: number) {
+      const t = Math.min(1, Math.max(0, (progress - 0.002) / 0.043))
+      const mix = t * t * (3 - 2 * t)
+      stage.style.setProperty('--reveal-mix', mix.toFixed(4))
+    }
+
     const heroMotion = gsap.context(() => {
       const sync = () => {
         const p = timeline?.progress() ?? 0
         scene?.seek(p)
+        syncStageMix(p)
         syncCaption(p)
       }
       timeline = gsap.timeline({
@@ -129,6 +136,7 @@ export function startMotion(root: HTMLElement) {
         scene.setVisible(visible)
         const p = timeline?.progress() ?? 0
         scene.seek(p)
+        syncStageMix(p)
         syncCaption(p)
       }).catch((err) => {
         if (!controller.signal.aborted) fallback(err)
@@ -170,6 +178,7 @@ export function startMotion(root: HTMLElement) {
       fallback2DMotion?.revert()
       heroMotion.revert()
       scene?.dispose()
+      stage.style.removeProperty('--reveal-mix')
       delete stage.dataset.renderer
     }
   })

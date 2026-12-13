@@ -1,22 +1,28 @@
-const STORAGE_KEY = 'esc-motion-override'
+const STORAGE_KEY = 'esc-motion-paused'
+const LEGACY_STORAGE_KEY = 'esc-motion-override'
+const PAUSED_VALUE = 'paused'
 const EVENT_NAME = 'esc-motion-change'
 
 export interface MotionState {
   osReduced: boolean
-  overrideFull: boolean
+  pausedByUser: boolean
   effectiveReduced: boolean
 }
 
 export function getMotionState(): MotionState {
   if (typeof window === 'undefined') {
-    return { osReduced: false, overrideFull: false, effectiveReduced: false }
+    return { osReduced: false, pausedByUser: false, effectiveReduced: false }
   }
   const osReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  let overrideFull = false
+  let pausedByUser = false
   try {
+    // Clear any stale preference key from earlier builds so full motion is default.
+    if (window.sessionStorage.getItem(LEGACY_STORAGE_KEY) !== null) {
+      window.sessionStorage.removeItem(LEGACY_STORAGE_KEY)
+    }
     const stored = window.sessionStorage.getItem(STORAGE_KEY)
-    overrideFull = stored === 'full'
-    if (stored !== null && !overrideFull) {
+    pausedByUser = stored === PAUSED_VALUE
+    if (stored !== null && !pausedByUser) {
       window.sessionStorage.removeItem(STORAGE_KEY)
     }
   } catch {
@@ -24,27 +30,24 @@ export function getMotionState(): MotionState {
   }
   return {
     osReduced,
-    overrideFull,
-    effectiveReduced: osReduced && !overrideFull,
+    pausedByUser,
+    effectiveReduced: pausedByUser,
   }
 }
 
 export function syncMotionAttribute(): MotionState {
   const state = getMotionState()
   if (typeof document !== 'undefined') {
-    document.documentElement.dataset.motion = state.overrideFull
-      ? 'full'
-      : state.osReduced
-        ? 'reduced'
-        : 'normal'
+    document.documentElement.dataset.motion = state.effectiveReduced ? 'reduced' : 'full'
   }
   return state
 }
 
-export function setMotionOverride(enabled: boolean) {
+export function setMotionPaused(paused: boolean) {
   if (typeof window === 'undefined') return
   try {
-    if (enabled) window.sessionStorage.setItem(STORAGE_KEY, 'full')
+    window.sessionStorage.removeItem(LEGACY_STORAGE_KEY)
+    if (paused) window.sessionStorage.setItem(STORAGE_KEY, PAUSED_VALUE)
     else window.sessionStorage.removeItem(STORAGE_KEY)
   } catch {
     // Ignore restricted storage contexts
@@ -55,16 +58,13 @@ export function setMotionOverride(enabled: boolean) {
 
 export function subscribeMotionChange(callback: () => void): () => void {
   if (typeof window === 'undefined') return () => {}
-  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
   const handler = () => {
     syncMotionAttribute()
     callback()
   }
   syncMotionAttribute()
-  mediaQuery.addEventListener('change', handler)
   window.addEventListener(EVENT_NAME, handler)
   return () => {
-    mediaQuery.removeEventListener('change', handler)
     window.removeEventListener(EVENT_NAME, handler)
   }
 }

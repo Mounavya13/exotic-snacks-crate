@@ -70,6 +70,7 @@
 .living-mascot--footer-edge[data-mascot-phase='waiting'] {
   opacity: 0;
   transform: translateX(calc(12cqw - 54px));
+  transition: none;
 }
 
 /* Phase 2: Walking smoothly along the top boundary line from left to ~87% right */
@@ -129,17 +130,19 @@
   transition: transform .36s var(--ease);
 }
 
-/* Phase 4: Brief wave & gentle leg dangle right after sitting */
+/* Phase 4: Brief goodbye wave and calm seated leg swing */
 .living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-arm--left {
   transform: rotate(116deg);
   transition: transform .25s var(--ease);
   animation: mascot-goodbye-wave .46s ease-in-out 3;
 }
-.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-sit-leg--left {
-  animation: mascot-dangle-a .7s ease-in-out 2;
+.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-sit-leg--left,
+.living-mascot--footer-edge[data-mascot-phase='settled'] .mascot-sit-leg--left {
+  animation: mascot-dangle-a 1.5s ease-in-out infinite;
 }
-.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-sit-leg--right {
-  animation: mascot-dangle-b .7s ease-in-out 2;
+.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-sit-leg--right,
+.living-mascot--footer-edge[data-mascot-phase='settled'] .mascot-sit-leg--right {
+  animation: mascot-dangle-b 1.5s ease-in-out infinite;
 }
 
 @keyframes mascot-walk-bob {
@@ -172,11 +175,11 @@
 }
 @keyframes mascot-dangle-a {
   0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(9deg); }
+  50% { transform: rotate(7deg); }
 }
 @keyframes mascot-dangle-b {
   0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-9deg); }
+  50% { transform: rotate(-7deg); }
 }
 
 /* Supporting empty-state / 404 helpers */
@@ -223,15 +226,13 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='full']) .living-mascot *,
-  :root:not([data-motion='full']) .living-mascot {
-    animation: none !important;
-    transition: none !important;
-  }
-  :root:not([data-motion='full']) .living-mascot--empty .mascot-crate,
-  :root:not([data-motion='full']) .living-mascot--lost .mascot-arm--left,
-  :root:not([data-motion='full']) .living-mascot--footer-edge[data-mascot-phase='settled'] {
-    opacity: 1;
-  }
+:root[data-motion='reduced'] .living-mascot *,
+:root[data-motion='reduced'] .living-mascot {
+  animation: none !important;
+  transition: none !important;
+}
+:root[data-motion='reduced'] .living-mascot--empty .mascot-crate,
+:root[data-motion='reduced'] .living-mascot--lost .mascot-arm--left,
+:root[data-motion='reduced'] .living-mascot--footer-edge[data-mascot-phase='settled'] {
+  opacity: 1;
 }

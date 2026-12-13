@@ -279,13 +279,11 @@ p, h1, h2, h3, figure { margin: 0; }
   .header-cta svg { display: none; }
   .desktop-break { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='full']),
-  :root:not([data-motion='full']) *,
-  :root:not([data-motion='full']) *::before,
-  :root:not([data-motion='full']) *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-  }
+:root[data-motion='reduced'],
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
 }
