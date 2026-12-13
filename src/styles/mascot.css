@@ -1,0 +1,236 @@
+.living-mascot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  pointer-events: none;
+  user-select: none;
+}
+.living-mascot--sm { width: 88px; height: 91px; }
+.living-mascot--md { width: 112px; height: 116px; }
+.living-mascot--lg { width: 152px; height: 157px; }
+
+.mascot-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Standing poses hide sitting-only leg layer */
+.living-mascot--empty .mascot-legs-sitting,
+.living-mascot--lost .mascot-legs-sitting {
+  display: none;
+}
+
+.living-mascot--empty .mascot-crate { transform: rotate(10deg) translateY(3px); }
+.living-mascot--empty .mascot-arm--left { transform: rotate(74deg); }
+.living-mascot--empty .mascot-arm--right { transform: rotate(-74deg); }
+
+.living-mascot--lost .mascot-arm--left {
+  transform: rotate(108deg);
+  animation: mascot-wave-arm 1.8s ease-in-out 2;
+}
+.living-mascot--lost .mascot-arm--right { transform: rotate(-56deg); }
+
+/* Zero-height boundary rail positioned directly on the top edge of .site-footer */
+.footer-boundary-rail {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+  container-type: inline-size;
+}
+
+.living-mascot--footer-edge {
+  position: absolute;
+  /* Align SVG y=186 (sneaker soles & seated crate bottom) with top: 0 boundary line:
+     width=108 -> height=112 -> 186/228 * 112 = 91.4px */
+  top: -91px;
+  left: 0;
+  width: 108px;
+  height: 112px;
+  will-change: transform, opacity;
+}
+
+.living-mascot--footer-edge .mascot-legs-sitting {
+  opacity: 0;
+  transition: opacity .18s ease-out;
+}
+.living-mascot--footer-edge .mascot-legs-standing {
+  opacity: 1;
+  transition: opacity .16s ease-out;
+}
+.living-mascot--footer-edge .mascot-upper-rig {
+  transition: transform .40s cubic-bezier(.22, .7, .22, 1);
+}
+
+/* Phase 1: Waiting off-left before footer enters viewport */
+.living-mascot--footer-edge[data-mascot-phase='waiting'] {
+  opacity: 0;
+  transform: translateX(calc(12cqw - 54px));
+}
+
+/* Phase 2: Walking smoothly along the top boundary line from left to ~87% right */
+.living-mascot--footer-edge[data-mascot-phase='walking'] {
+  opacity: 1;
+  transform: translateX(calc(87cqw - 54px));
+  transition: transform 2.2s cubic-bezier(.22, .82, .30, 1), opacity .25s ease-out;
+}
+.living-mascot--footer-edge[data-mascot-phase='walking'] .mascot-upper-rig {
+  animation: mascot-walk-bob .38s ease-in-out infinite;
+}
+.living-mascot--footer-edge[data-mascot-phase='walking'] .mascot-leg--left {
+  animation: mascot-stride-a .38s ease-in-out infinite;
+}
+.living-mascot--footer-edge[data-mascot-phase='walking'] .mascot-leg--right {
+  animation: mascot-stride-b .38s ease-in-out infinite;
+}
+.living-mascot--footer-edge[data-mascot-phase='walking'] .mascot-arm--left {
+  animation: mascot-arm-a .38s ease-in-out infinite;
+}
+.living-mascot--footer-edge[data-mascot-phase='walking'] .mascot-arm--right {
+  animation: mascot-arm-b .38s ease-in-out infinite;
+}
+
+/* Phase 3-5: Seated on the footer edge (~87% across) with legs hanging naturally below */
+.living-mascot--footer-edge[data-mascot-phase='sitting'],
+.living-mascot--footer-edge[data-mascot-phase='waving'],
+.living-mascot--footer-edge[data-mascot-phase='settled'] {
+  opacity: 1;
+  transform: translateX(calc(87cqw - 54px));
+}
+.living-mascot--footer-edge[data-mascot-phase='sitting'] .mascot-legs-standing,
+.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-legs-standing,
+.living-mascot--footer-edge[data-mascot-phase='settled'] .mascot-legs-standing {
+  opacity: 0;
+}
+.living-mascot--footer-edge[data-mascot-phase='sitting'] .mascot-legs-sitting,
+.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-legs-sitting,
+.living-mascot--footer-edge[data-mascot-phase='settled'] .mascot-legs-sitting {
+  opacity: 1;
+}
+/* Lower crate 56 SVG units so crate bottom (130+56=186) sits flush on the boundary line y=186 */
+.living-mascot--footer-edge[data-mascot-phase='sitting'] .mascot-upper-rig,
+.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-upper-rig,
+.living-mascot--footer-edge[data-mascot-phase='settled'] .mascot-upper-rig {
+  transform: translateY(56px);
+}
+.living-mascot--footer-edge[data-mascot-phase='sitting'] .mascot-arm--left,
+.living-mascot--footer-edge[data-mascot-phase='settled'] .mascot-arm--left {
+  transform: rotate(12deg);
+  transition: transform .36s var(--ease);
+}
+.living-mascot--footer-edge[data-mascot-phase='sitting'] .mascot-arm--right,
+.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-arm--right,
+.living-mascot--footer-edge[data-mascot-phase='settled'] .mascot-arm--right {
+  transform: rotate(-14deg);
+  transition: transform .36s var(--ease);
+}
+
+/* Phase 4: Brief wave & gentle leg dangle right after sitting */
+.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-arm--left {
+  transform: rotate(116deg);
+  transition: transform .25s var(--ease);
+  animation: mascot-goodbye-wave .46s ease-in-out 3;
+}
+.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-sit-leg--left {
+  animation: mascot-dangle-a .7s ease-in-out 2;
+}
+.living-mascot--footer-edge[data-mascot-phase='waving'] .mascot-sit-leg--right {
+  animation: mascot-dangle-b .7s ease-in-out 2;
+}
+
+@keyframes mascot-walk-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes mascot-stride-a {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-20deg); }
+}
+@keyframes mascot-stride-b {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(20deg); }
+}
+@keyframes mascot-arm-a {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(20deg); }
+}
+@keyframes mascot-arm-b {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-20deg); }
+}
+@keyframes mascot-goodbye-wave {
+  0%, 100% { transform: rotate(112deg); }
+  50% { transform: rotate(136deg); }
+}
+@keyframes mascot-wave-arm {
+  0%, 100% { transform: rotate(106deg); }
+  50% { transform: rotate(130deg); }
+}
+@keyframes mascot-dangle-a {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes mascot-dangle-b {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-9deg); }
+}
+
+/* Supporting empty-state / 404 helpers */
+.status-empty-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.notfound-split {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px;
+}
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+.notfound-actions .button { margin-top: 0; }
+
+/* Mobile: smaller size, shorter walk, parked safely at ~82% without overlapping content */
+@media (max-width: 760px) {
+  .notfound-split { grid-template-columns: 1fr; }
+  .living-mascot--footer-edge {
+    top: -62px;
+    width: 74px;
+    height: 76px;
+  }
+  .living-mascot--footer-edge[data-mascot-phase='waiting'] {
+    transform: translateX(calc(54cqw - 37px));
+  }
+  .living-mascot--footer-edge[data-mascot-phase='walking'] {
+    transform: translateX(calc(82cqw - 37px));
+    transition: transform 1.4s cubic-bezier(.22, .82, .30, 1), opacity .22s ease-out;
+  }
+  .living-mascot--footer-edge[data-mascot-phase='sitting'],
+  .living-mascot--footer-edge[data-mascot-phase='waving'],
+  .living-mascot--footer-edge[data-mascot-phase='settled'] {
+    transform: translateX(calc(82cqw - 37px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .living-mascot *, .living-mascot {
+    animation: none !important;
+    transition: none !important;
+  }
+  .living-mascot--empty .mascot-crate,
+  .living-mascot--lost .mascot-arm--left,
+  .living-mascot--footer-edge[data-mascot-phase='settled'] {
+    opacity: 1;
+  }
+}

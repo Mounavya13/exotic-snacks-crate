@@ -13,7 +13,7 @@ The workspace had no Git metadata, so Git could not report a diff. The active ag
 
 ## Scene implementation
 
-The asset audit found the official logo, a separate wooden mascot cutout, a cosmic sky crop, and transparent product photography. It found no GLB, GLTF, OBJ, FBX, or video sequences in the public asset tree. The implementation uses Three.js with WebGL2, a perspective camera, and a transparent render surface over the existing cosmic background. [Three.js renderer reference](https://threejs.org/docs/#WebGLRenderer)
+The asset audit found the official logo, a separate wooden mascot cutout, a cosmic sky crop, and transparent product photography. It found no GLB, GLTF, OBJ, FBX, or video sequences in the public asset tree. The implementation uses Three.js with WebGL2, a perspective camera, and a transparent render surface over the existing cosmic background. [Three.js renderer reference](https://threejs.org/docs/pages/WebGLRenderer.html)
 
 - **Crate geometry** uses rounded-box boards with separate floor, four slatted walls, actual handle openings, corner supports, lower rails, and instanced nail heads. A deterministic grain texture supplies knots and long fibers. Directional, hemisphere, and internal point lighting shade the crate. A soft projected contact texture anchors it to the floor.
 - **Camera and crate** use position and aim keyframes, an alternating camera angle, a field-of-view change, and independent crate rotation and height. The open top retains the silhouette of the illustrated brand crate. There is no artificial lid.
@@ -33,7 +33,29 @@ The three full-page screenshots use reduced motion for consistent capture. The i
 
 ## Verification and performance
 
-<!-- phase3-test-and-performance -->
+Lint, TypeScript, and the production build passed. All 33 Playwright tests passed, including the 29 Phase 2 cases. The new coverage measures logo dimensions and nav stability, verifies tablet resizing, checks static behavior without WebGL, and simulates graphics-context loss. The visual tests also verify pixel changes during orbit, package separation, and backward scroll, with no browser errors in the desktop and mobile cinema checks.
+
+Checksums matched for 22 protected Phase 2 files. The build still pre-rendered 143 routes, 232 product aliases, and a 404 fallback.
+
+The active Three.js 0.187.0 renderer and model are in a separate 545.98 kB minified chunk, 136.95 kB gzip. Vite flags the chunk above its default 500 kB threshold. It is loaded only for a visible, motion-enabled homepage hero. The initial application chunk is 295.90 kB minified and 93.44 kB gzip. The separate GSAP motion chunk is 116.13 kB minified and 45.63 kB gzip.
+
+Lighthouse 13.8 ran twice per profile in default headless Chrome 158 on Windows with GPU settings unchanged. The standard navigation reports did not capture the deferred renderer request, so the table measures the initial storefront and static hero path.
+
+| Profile | Performance | Accessibility | Best practices | SEO | LCP | CLS | Total blocking time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Mobile 1](phase3-lighthouse-mobile-1.json) | 96 | 100 | 100 | 100 | 1.59 s | 0.00000 | 200 ms |
+| [Mobile 2](phase3-lighthouse-mobile-2.json) | 99 | 100 | 100 | 100 | 1.59 s | 0.00000 | 95 ms |
+| [Desktop 1](phase3-lighthouse-desktop-1.json) | 100 | 100 | 100 | 100 | 0.22 s | 0.00034 | 7 ms |
+| [Desktop 2](phase3-lighthouse-desktop-2.json) | 100 | 100 | 100 | 100 | 0.22 s | 0.00034 | 0 ms |
+
+A separate unthrottled Chrome 158 probe enabled motion, confirmed the WebGL renderer request and actual canvas, and scrubbed the scene for about 2.4 seconds on each viewport. Both viewport profiles used the same test machine GPU. The mobile result is a viewport and DPR emulation. Browser frame intervals describe scheduled callbacks on this machine. [Raw active-WebGL measurements](phase3-webgl-probe.json)
+
+| Viewport | First WebGL frame after navigation | Render buffer | 95th percentile frame interval during scrub | Main-thread tasks over 50 ms during scrub |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop | 1343 ms | 789 × 724 | 13.5 ms | 0 |
+| Mobile | 549 ms | 468 × 426 | 13.5 ms | 0 |
+
+The product planes preserve the original labels and aspect ratios. They have no modeled packaging thickness or back artwork. The 3D prop is an original procedural reconstruction using the look of the illustrated wood mascot. Field performance was outside this local test.
 
 ## Files modified
 

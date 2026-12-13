@@ -1,6 +1,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { SceneSize } from './hero/assets'
+import { activeCaptionIndex } from './hero/choreography'
 import type { mountCrateScene } from './hero/scene'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -19,16 +20,33 @@ export function startMotion(root: HTMLElement) {
     const size: SceneSize = conditions?.desktop ? 'desktop' : conditions?.tablet ? 'tablet' : 'mobile'
     const hero: HTMLElement = select('.hero')[0]
     const stage: HTMLElement = select('.hero-scene')[0]
+    const captionsHost = select('.hero-captions')[0] as HTMLElement | undefined
+    const captionNodes = select('.hero-caption') as HTMLElement[]
     const controller = new AbortController()
     let scene: CrateScene | undefined
     let visible = false
     let requested = false
     let idle: number | undefined
     let timeline: gsap.core.Timeline | undefined
+    let currentCaption = -1
     const distance = () => Math.round(innerHeight * (size === 'desktop' ? 2.14 : size === 'tablet' ? 1.25 : .82))
 
+    function syncCaption(progress: number) {
+      const idx = activeCaptionIndex(progress, size)
+      if (idx === currentCaption) return
+      currentCaption = idx
+      if (captionsHost) captionsHost.dataset.active = String(idx)
+      captionNodes.forEach((node, i) => {
+        node.dataset.state = i === idx ? 'active' : 'inactive'
+      })
+    }
+
     const heroMotion = gsap.context(() => {
-      const sync = () => scene?.seek(timeline?.progress() ?? 0)
+      const sync = () => {
+        const p = timeline?.progress() ?? 0
+        scene?.seek(p)
+        syncCaption(p)
+      }
       timeline = gsap.timeline({
         onUpdate: sync,
         scrollTrigger: {
@@ -49,6 +67,7 @@ export function startMotion(root: HTMLElement) {
         .to(select('.hero-glow'), { xPercent: 5, yPercent: -2, duration: .85, ease: 'none' }, 0)
         .to(select('.hero-title'), { opacity: .44, yPercent: -13, duration: .25, ease: 'power1.inOut' }, .16)
         .to(select('.hero-title'), { opacity: 0, duration: .10, ease: 'power1.inOut' }, .56)
+        .to(select('.hero-description'), { opacity: 0, y: -6, duration: .08, ease: 'power1.inOut' }, .34)
         .fromTo(select('.hero-reveal'), { yPercent: 12, autoAlpha: 0 }, {
           yPercent: 0, autoAlpha: 1, duration: .19, ease: 'power2.out', immediateRender: false,
         }, .66)
@@ -62,6 +81,8 @@ export function startMotion(root: HTMLElement) {
       scene = undefined
       heroMotion.revert()
       timeline = undefined
+      currentCaption = -1
+      if (captionsHost) captionsHost.dataset.active = '-1'
       stage.dataset.renderer = 'fallback'
       ScrollTrigger.refresh()
     }
@@ -76,7 +97,9 @@ export function startMotion(root: HTMLElement) {
         if (!result) { fallback(); return }
         scene = result
         scene.setVisible(visible)
-        scene.seek(timeline?.progress() ?? 0)
+        const p = timeline?.progress() ?? 0
+        scene.seek(p)
+        syncCaption(p)
       }).catch(() => { if (!controller.signal.aborted) fallback() })
     }
 
@@ -92,6 +115,7 @@ export function startMotion(root: HTMLElement) {
     observer.observe(hero)
     window.addEventListener('scroll', requestScene, { passive: true })
     const refresh = requestAnimationFrame(() => ScrollTrigger.refresh())
+    void document.fonts?.ready.then(() => { if (!controller.signal.aborted) ScrollTrigger.refresh() })
 
     select('[data-reveal]').forEach((element: HTMLElement) => {
       gsap.from(element, {
@@ -118,4 +142,3 @@ export function startMotion(root: HTMLElement) {
 
   return () => match.revert()
 }
-

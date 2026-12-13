@@ -38,8 +38,8 @@ for (const [width, height] of layouts) {
     expect(failed).toEqual([])
     expect(errors).toEqual([])
     if (screenshots[width]) {
-      await mkdir('docs/screenshots/phase3', { recursive: true })
-      await page.screenshot({ path: `docs/screenshots/phase3/${screenshots[width]}.jpg`, quality: 86, fullPage: true })
+      await mkdir('docs/screenshots/final', { recursive: true })
+      await page.screenshot({ path: `docs/screenshots/final/${screenshots[width]}.jpg`, quality: 86, fullPage: true })
     }
     await page.goto('/collections/drinks')
     await expect(page.getByRole('heading', { name: 'Drinks.', exact: true })).toBeVisible()
@@ -118,6 +118,21 @@ test('shopping, search and cart stay internal through history and a refresh', as
   await page.getByRole('link', { name: 'Back to cart' }).click()
   await page.getByRole('button', { name: 'Remove Lays Kobe Beef' }).click()
   await expect(page.getByRole('heading', { name: 'Your cart is empty.' })).toBeVisible()
+  await expect(page.locator('.living-mascot--empty')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Explore collections' })).toBeVisible()
+})
+
+test('empty search and 404 return home recovery work cleanly', async ({ page }) => {
+  await page.goto('/search?q=nonexistent_snack_xyz')
+  await expect(page.getByText(/No products match/)).toBeVisible()
+  await expect(page.locator('.living-mascot--empty')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Explore collections' })).toBeVisible()
+
+  await page.goto('/does-not-exist')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found.')
+  await expect(page.locator('.living-mascot--lost')).toBeVisible()
+  await page.getByRole('link', { name: 'Return home' }).click()
+  await expect(page).toHaveURL('/')
 })
 
 test('information routes, verified location, account, and missing pages', async ({ page, request }) => {

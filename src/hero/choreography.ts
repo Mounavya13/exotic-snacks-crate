@@ -27,27 +27,52 @@ export function easedWindow(value: number, start: number, end: number) {
   return fraction * fraction * (3 - 2 * fraction)
 }
 
-const mix = (start: number, end: number, fraction: number) => start + (end - start) * fraction
+/**
+ * Velocity-continuous Catmull-Rom interpolation across irregular stop intervals
+ * to eliminate stop-boundary pulsing during slow continuous scrubbing.
+ */
+function catmullChannel(t: number, p0: number, p1: number, p2: number, p3: number) {
+  const t2 = t * t
+  const t3 = t2 * t
+  return 0.5 * (
+    (2 * p1) +
+    (-p0 + p2) * t +
+    (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+    (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+  )
+}
 
-export function cameraPose(progress: number, size: SceneSize) {
-  const index = stops.findIndex((stop) => stop.at >= progress)
-  const right = stops[Math.max(1, index)]
-  const left = stops[Math.max(0, index - 1)]
-  const weight = easedWindow(progress, left.at, right.at)
+export function cameraPose(rawProgress: number, size: SceneSize) {
+  const progress = Math.max(0, Math.min(1, rawProgress))
+  let rightIdx = stops.findIndex((stop) => stop.at >= progress)
+  if (rightIdx <= 0) rightIdx = 1
+  const i1 = rightIdx - 1
+  const i2 = rightIdx
+  const i0 = Math.max(0, i1 - 1)
+  const i3 = Math.min(stops.length - 1, i2 + 1)
+
+  const s0 = stops[i0]
+  const s1 = stops[i1]
+  const s2 = stops[i2]
+  const s3 = stops[i3]
+  const t = s2.at > s1.at ? Math.max(0, Math.min(1, (progress - s1.at) / (s2.at - s1.at))) : 0
+
   const sizeOffset = size === 'mobile' ? -.52 : size === 'tablet' ? -.17 : 0
   return {
     eye: [
-      mix(left.eye[0], right.eye[0], weight) * (size === 'mobile' ? .8 : 1),
-      mix(left.eye[1], right.eye[1], weight) - sizeOffset * .49,
-      mix(left.eye[2], right.eye[2], weight) + sizeOffset,
+      catmullChannel(t, s0.eye[0], s1.eye[0], s2.eye[0], s3.eye[0]) * (size === 'mobile' ? .8 : 1),
+      catmullChannel(t, s0.eye[1], s1.eye[1], s2.eye[1], s3.eye[1]) - sizeOffset * .49,
+      catmullChannel(t, s0.eye[2], s1.eye[2], s2.eye[2], s3.eye[2]) + sizeOffset,
     ] as Point,
-    aim: [0, mix(left.aim[1], right.aim[1], weight), 0] as Point,
-    yaw: mix(left.yaw, right.yaw, weight),
-    lift: mix(left.lift, right.lift, weight),
-    glow: mix(left.glow, right.glow, weight),
-    fov: mix(left.fov, right.fov, weight) + sizeOffset * 3,
+    aim: [0, catmullChannel(t, s0.aim[1], s1.aim[1], s2.aim[1], s3.aim[1]), 0] as Point,
+    yaw: catmullChannel(t, s0.yaw, s1.yaw, s2.yaw, s3.yaw),
+    lift: catmullChannel(t, s0.lift, s1.lift, s2.lift, s3.lift),
+    glow: Math.max(0, Math.min(1, catmullChannel(t, s0.glow, s1.glow, s2.glow, s3.glow))),
+    fov: catmullChannel(t, s0.fov, s1.fov, s2.fov, s3.fov) + sizeOffset * 3,
   }
 }
+
+const mix = (start: number, end: number, fraction: number) => start + (end - start) * fraction
 
 export function packagePose(progress: number, product: HeroProduct, compact: boolean) {
   const { start, end, angle, yaw } = destinations[product.id]
@@ -66,3 +91,10 @@ export function packagePose(progress: number, product: HeroProduct, compact: boo
   }
 }
 
+export function activeCaptionIndex(progress: number, size: SceneSize = 'desktop'): number {
+  if (progress < 0.42 || progress >= 0.90) return -1
+  if (size === 'mobile') {
+    return Math.min(3, Math.max(0, Math.floor((progress - 0.42) / 0.12)))
+  }
+  return Math.min(5, Math.max(0, Math.floor((progress - 0.42) / 0.08)))
+}

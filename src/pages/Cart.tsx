@@ -4,6 +4,7 @@ import { useCart } from '../cart'
 import { priceLabel, priceOf, productImage, productsBySlug } from '../data/catalog'
 import { emailUrl } from '../data/site'
 import { Quantity } from '../components/Quantity'
+import { LivingMascot } from '../components/LivingMascot'
 
 export default function Cart() {
   const { pathname } = useLocation()
@@ -21,8 +22,13 @@ export default function Cart() {
       {checkout && <p>Review the items saved in your cart.</p>}
     </div></section>
     <section className="inner-content"><div className="shell">
-      {items.length === 0 ? <div className="store-status"><h2>Your cart is empty.</h2>
-        <Link className="button button--ink" to="/collections/all">Explore products <ArrowUpRight size={17} /></Link>
+      {items.length === 0 ? <div className="store-status status-empty-wrap">
+        <LivingMascot pose="empty" size="lg" />
+        <div>
+          <h2>Your cart is empty.</h2>
+          <p>The crate is waiting for rare snacks and drinks from around the world.</p>
+          <Link className="button button--ink" to="/collections">Explore collections <ArrowUpRight size={17} /></Link>
+        </div>
       </div> : <div className="cart-layout">
         <ul className="cart-lines" aria-label="Cart items">
           {items.map(({ slug, quantity, product }) => <li className="cart-row" key={slug}>

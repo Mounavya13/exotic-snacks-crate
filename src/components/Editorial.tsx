@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { collectionNav } from '../data/categories'
 import { productImage } from '../data/catalog'
 import { copyright, email, emailUrl, media, policies, story } from '../data/site'
+import { LivingMascot } from './LivingMascot'
 
 export function BrandStory() {
   return <section id="story" className="story section-pad" aria-labelledby="story-title">
@@ -45,6 +46,7 @@ export function Finale() {
 
 export function Footer() {
   return <footer className="site-footer">
+    <LivingMascot pose="footer-edge" />
     <div className="shell footer-links">
       <div className="footer-brand">
         <Link to="/" aria-label="Exotic Snacks Crate home"><img src={`${media}/brand/logo.webp`} width="110" height="100" alt="" loading="lazy" /></Link>

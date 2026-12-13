@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import type { Browser, Page } from '@playwright/test'
 import sharp from 'sharp'
 
-const evidence = 'docs/screenshots/phase3'
+const evidence = 'docs/screenshots/final'
 const stage = '.hero-scene'
 const canvas = '.hero-canvas'
 
@@ -42,16 +42,20 @@ async function pixelChange(a: Buffer, b: Buffer) {
   const [first, second] = await Promise.all([pixels(a), pixels(b)])
   let changed = 0
   for (let index = 0; index < first.length; index += 3) {
-    if (Math.abs(first[index] - second[index]) + Math.abs(first[index + 1] - second[index + 1]) +
-      Math.abs(first[index + 2] - second[index + 2]) > 46) changed++
+    if (
+      Math.abs(first[index] - second[index]) +
+      Math.abs(first[index + 1] - second[index + 1]) +
+      Math.abs(first[index + 2] - second[index + 2]) > 46
+    ) changed++
   }
   return changed / (first.length / 3)
 }
 
 async function filmSequence(browser: Browser, baseURL: string) {
   const context = await browser.newContext({
-    baseURL, viewport: { width: 1440, height: 900 },
-    recordVideo: { dir: 'test-results/cinematic-video', size: { width: 1152, height: 720 } },
+    baseURL,
+    viewport: { width: 1440, height: 900 },
+    recordVideo: { dir: 'test-results/final-video', size: { width: 1152, height: 720 } },
   })
   const page = await context.newPage()
   try {
@@ -75,13 +79,18 @@ async function filmSequence(browser: Browser, baseURL: string) {
         })
       }
 
-      await glide(0, end, 4650)
-      await new Promise((resolve) => setTimeout(resolve, 460))
-      await glide(end, 0, 3650)
+      await glide(0, end, 4400)
+      await new Promise((resolve) => setTimeout(resolve, 420))
+      await glide(end, 0, 3400)
     }, distance + 470)
 
     await expect.poll(() => logoWidth(page)).toBeCloseTo(132, 0)
-    await page.waitForTimeout(475)
+    await page.waitForTimeout(350)
+
+    // Scroll to footer to capture the boundary walk, sit, and brief wave
+    await page.locator('.site-footer').scrollIntoViewIfNeeded()
+    await expect(page.locator('.living-mascot--footer-edge')).toHaveAttribute('data-mascot-phase', 'settled', { timeout: 6000 })
+    await page.waitForTimeout(500)
   } finally {
     const video = page.video()
     await context.close()
@@ -89,8 +98,8 @@ async function filmSequence(browser: Browser, baseURL: string) {
   }
 }
 
-test('desktop hero pins, progresses, reverses, releases and returns after navigation', async ({ page, browser, baseURL }) => {
-  test.setTimeout(90_000)
+test('Phase 3 desktop hero pins, progresses, displays minimal captions, reverses, releases and returns after navigation', async ({ page, browser, baseURL }) => {
+  test.setTimeout(95_000)
   await mkdir(evidence, { recursive: true })
   await page.setViewportSize({ width: 1440, height: 900 })
   const errors = watchErrors(page)
@@ -109,11 +118,20 @@ test('desktop hero pins, progresses, reverses, releases and returns after naviga
     if ([0, 25, 55, 85].includes(percentage)) frames.set(percentage, await page.locator(canvas).screenshot())
   }
 
-  // Measure change in the rendered artwork. The camera and products must visibly alter the frame.
+  await expect(page.locator('.hero-reveal')).toHaveCSS('opacity', '1')
+
+  // Minimal caption check during emergence window
+  await progressAt(page, distance, 0.45)
+  await expect(page.locator('.hero-caption[data-state="active"] .hero-caption-name')).toHaveText('Lays Kobe Beef')
+  await expect(page.locator('.hero-caption[data-state="active"] .hero-caption-desc')).toBeVisible()
+  await progressAt(page, distance, 0.54)
+  await expect(page.locator('.hero-caption[data-state="active"] .hero-caption-name')).toHaveText('Fanta Grape')
+  await expect(page.locator('.hero-caption[data-state="active"] .hero-caption-desc')).toHaveCount(0)
+
+  // Measure change in the rendered artwork
   expect(await pixelChange(frames.get(0)!, frames.get(25)!)).toBeGreaterThan(.055)
   expect(await pixelChange(frames.get(25)!, frames.get(55)!)).toBeGreaterThan(.085)
   expect(await pixelChange(frames.get(55)!, frames.get(85)!)).toBeGreaterThan(.085)
-  await expect(page.locator('.hero-reveal')).toHaveCSS('opacity', '1')
 
   await seek(page, distance + 160)
   await expect.poll(() => heroTop(page)).toBeLessThan(-100)
@@ -143,6 +161,52 @@ test('desktop hero pins, progresses, reverses, releases and returns after naviga
   expect(errors).toEqual([])
 
   await filmSequence(browser, baseURL!)
+})
+
+test('footer mascot walks along top boundary, sits on edge with legs hanging, and avoids covering links', async ({ page }) => {
+  await mkdir(evidence, { recursive: true })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await pinDistance(page)
+
+  const mascot = page.locator('.living-mascot--footer-edge')
+  await expect(mascot).toHaveAttribute('data-mascot-phase', 'waiting')
+  await page.locator('.site-footer').scrollIntoViewIfNeeded()
+  await expect(mascot).toHaveAttribute('data-mascot-phase', /walking|sitting|waving|settled/)
+  await expect(mascot).toHaveAttribute('data-mascot-phase', 'settled', { timeout: 6000 })
+
+  const metrics = await page.evaluate(() => {
+    const footer = document.querySelector('.site-footer')!.getBoundingClientRect()
+    const mascotEl = document.querySelector('.living-mascot--footer-edge')!.getBoundingClientRect()
+    const links = document.querySelector('.footer-links')!
+    const firstHeading = links.querySelector('.eyebrow')!.getBoundingClientRect()
+    const crateBottom = document.querySelector('.living-mascot--footer-edge .mascot-crate')!.getBoundingClientRect()
+    const sittingSneaker = document.querySelector('.living-mascot--footer-edge .mascot-legs-sitting')!.getBoundingClientRect()
+    return {
+      footerTop: footer.top,
+      footerWidth: footer.width,
+      mascotCenterX: mascotEl.left + mascotEl.width / 2,
+      crateBottom: crateBottom.bottom,
+      sittingLegsBottom: sittingSneaker.bottom,
+      firstLinkTop: firstHeading.top,
+      overflow: document.documentElement.scrollWidth > innerWidth,
+    }
+  })
+
+  expect(metrics.overflow).toBe(false)
+  // Seated ~85-90% across desktop footer
+  expect(metrics.mascotCenterX / metrics.footerWidth).toBeGreaterThan(0.83)
+  expect(metrics.mascotCenterX / metrics.footerWidth).toBeLessThan(0.92)
+  // Crate sits near the top boundary while hanging legs drop below boundary without touching links
+  expect(metrics.sittingLegsBottom).toBeGreaterThan(metrics.footerTop)
+  expect(metrics.sittingLegsBottom).toBeLessThan(metrics.firstLinkTop)
+
+  await page.screenshot({ path: `${evidence}/footer-sitting.jpg`, quality: 89 })
+
+  // Reduced-motion renders static sitting pose immediately
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  await expect(page.locator('.living-mascot--footer-edge')).toHaveAttribute('data-mascot-phase', 'settled')
 })
 
 test('mobile scrubs independently and reduced motion restores the static frame', async ({ page }) => {
@@ -193,10 +257,8 @@ test('homepage logo shrinks with native scroll without moving the navigation', a
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Chips' }).click()
   await expect(page).toHaveURL('/collections/chips')
   await expect.poll(() => logoWidth(page)).toBeCloseTo(60, 0)
-  await page.screenshot({ path: `${evidence}/collection-desktop.jpg`, quality: 88 })
   await page.setViewportSize({ width: 390, height: 844 })
   await expect.poll(() => logoWidth(page)).toBeCloseTo(48, 0)
-  await page.screenshot({ path: `${evidence}/collection-mobile.jpg`, quality: 88 })
 })
 
 test('tablet framing survives a resize without leaving a second pinned scene', async ({ page }) => {
@@ -210,6 +272,7 @@ test('tablet framing survives a resize without leaving a second pinned scene', a
   await progressAt(page, 1280, .85)
   const scrollCue = await page.locator('.hero-bottom').boundingBox()
   expect(scrollCue!.y + scrollCue!.height).toBeLessThanOrEqual(1025)
+  await mkdir(evidence, { recursive: true })
   await page.screenshot({ path: `${evidence}/tablet-cinematic.jpg`, quality: 88 })
 })
 
@@ -243,4 +306,3 @@ test('losing the graphics context restores the static hero and releases the pin'
   await expect(page.locator('.pin-spacer')).toHaveCount(0)
   await expect(page.locator('.hero-mascot')).toBeVisible()
 })
-

@@ -64,7 +64,12 @@
 .story-detail p { color: #e1d0ef; line-height: 1.58; font-size: .95rem; }
 .story-contact { color: var(--cyan); margin-top: auto; padding-top: 16px; }
 
-.site-footer { color: var(--cream); background: var(--night-deep); }
+.site-footer {
+  position: relative;
+  border-top: 1px solid rgba(182, 215, 255, 0.16);
+  color: var(--cream);
+  background: var(--night-deep);
+}
 .footer-finale {
   overflow: clip;
   background: radial-gradient(ellipse at 77% 65%, #163965, #080b25 65%);

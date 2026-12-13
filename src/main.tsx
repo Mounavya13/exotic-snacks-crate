@@ -8,6 +8,7 @@ import './styles/hero.css'
 import './styles/discovery.css'
 import './styles/editorial.css'
 import './styles/storefront.css'
+import './styles/mascot.css'
 
 const root = document.getElementById('root')!
 const path = location.pathname.replace(/\/+$/, '') || '/'

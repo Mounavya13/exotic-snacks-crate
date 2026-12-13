@@ -4,3 +4,7 @@ playwright-report/
 test-results/
 .env
 .env.local
+docs/screenshots/final/*.webm
+docs/final-lighthouse-*.json
+docs/phase3-lighthouse-*.json
+docs/phase3-webgl-probe.json

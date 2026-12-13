@@ -1,7 +1,8 @@
-import { Search as SearchIcon } from 'lucide-react'
+import { ArrowUpRight, Search as SearchIcon } from 'lucide-react'
 import { FormEvent, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { categories, searchProducts } from '../data/catalog'
+import { LivingMascot } from '../components/LivingMascot'
 import { ProductCard } from '../components/ProductCard'
 
 function SearchResults({ search, update }: { search: string; update: (query: string) => void }) {
@@ -24,8 +25,20 @@ function SearchResults({ search, update }: { search: string; update: (query: str
         <Link key={category.id} to={`/collections/${category.id}`}>{category.name}</Link>,
       )}</div> : <>
         <p className="result-count" role="status">{products.length ? `${products.length} results for “${search}”` : `No products match “${search}”.`}</p>
-        <div className="product-grid">{products.slice(0, limit).map((product) => <ProductCard key={product.slug} product={product} />)}</div>
-        {products.length > limit && <button type="button" className="button button--outline grid-more" onClick={() => setLimit(limit + 20)}>Show more results</button>}
+        {products.length === 0 ? <div className="store-status status-empty-wrap">
+          <LivingMascot pose="empty" size="lg" />
+          <div>
+            <h2>Nothing in this crate yet.</h2>
+            <p>Try another snack name or explore our international collections below.</p>
+            <div className="suggestion-categories">{categories.map((category) =>
+              <Link key={category.id} to={`/collections/${category.id}`}>{category.name}</Link>,
+            )}</div>
+            <Link className="button button--ink" to="/collections">Explore collections <ArrowUpRight size={17} /></Link>
+          </div>
+        </div> : <>
+          <div className="product-grid">{products.slice(0, limit).map((product) => <ProductCard key={product.slug} product={product} />)}</div>
+          {products.length > limit && <button type="button" className="button button--outline grid-more" onClick={() => setLimit(limit + 20)}>Show more results</button>}
+        </>}
       </>}
     </div></section>
   </>

@@ -19,7 +19,18 @@ export function Hero() {
             <span>Uncrate</span><span>the unusual.</span>
           </p>
         </div>
-        <p className="hero-description">We source unique and limited-edition snacks from around the globe so every order feels like discovery.</p>
+        <div className="hero-subcopy">
+          <p className="hero-description">We source unique and limited-edition snacks from around the globe so every order feels like discovery.</p>
+          <div className="hero-captions" data-active="-1" aria-hidden="true">
+            {heroProducts.map((product, index) => (
+              <div key={product.slug} className="hero-caption" data-index={index} data-state="inactive">
+                <p className="hero-caption-label">{product.categoryName}</p>
+                <p className="hero-caption-name">{product.name}</p>
+                {product.description && <p className="hero-caption-desc">{product.description}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
         <Link className="button button--cyan hero-action" to="/collections">Explore collections <ArrowUpRight size={20} /></Link>
       </div>
       <div className="hero-scene" role="img" aria-label="A wooden Exotic Snacks Crate and packages of Lay’s, Fanta, Kit Kat, Pocky, Oreo and Pringles">
