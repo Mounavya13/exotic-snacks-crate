@@ -1,0 +1,204 @@
+{
+  "/privacy-policy": {
+    "title": "Privacy Policy",
+    "subtitle": "How Exotic Snacks Crate collects, uses, and protects your information.",
+    "sections": [
+      {
+        "title": "Information we collect",
+        "blocks": [
+          "When you create an account, place an order, or contact us, we may collect your name, email address, phone number, shipping address, and payment-related details processed securely through our payment provider (Stripe).",
+          "We also collect technical data such as browser type, device information, and pages visited to improve our website and shopping experience."
+        ]
+      },
+      {
+        "title": "How we use your information",
+        "blocks": [
+          "We use your information to:",
+          [
+            "Process and fulfill orders, including shipping and customer support",
+            "Send order confirmations and delivery updates",
+            "Improve our products, website, and marketing (with your consent where required)",
+            "Prevent fraud and maintain the security of our platform"
+          ]
+        ]
+      },
+      {
+        "title": "Sharing your information",
+        "blocks": [
+          "We do not sell your personal information. We share data only with trusted service providers who help us operate our store—such as payment processing, shipping carriers, and cloud hosting—under contracts that require them to protect your data."
+        ]
+      },
+      {
+        "title": "Your choices",
+        "blocks": [
+          "You may update account details from your profile page. You may request access, correction, or deletion of personal data by emailing contact@exoticsnackscrate.com.",
+          "We may update this policy from time to time. The “Last updated” date at the bottom reflects the latest version."
+        ]
+      }
+    ],
+    "updated": "Last updated: July 26, 2026. Questions? Contact us."
+  },
+  "/refund-policy": {
+    "title": "Refund Policy",
+    "subtitle": "Returns, refunds, and how we handle order issues.",
+    "sections": [
+      {
+        "title": "Perishable & sealed products",
+        "blocks": [
+          "Many items we sell are food products. For safety and quality, opened or consumed items cannot be returned. Unopened items in resalable condition may be eligible for return within 14 days of delivery, subject to review."
+        ]
+      },
+      {
+        "title": "Order issues",
+        "blocks": [
+          "We will gladly help if:",
+          [
+            "Items arrived damaged or leaked in transit",
+            "You received the wrong product or quantity",
+            "Products were expired or clearly unfit for sale at arrival"
+          ]
+        ]
+      },
+      {
+        "title": "How to request a refund",
+        "blocks": [
+          "Email contact@exoticsnackscrate.com with your order number, a brief description of the issue, and photos when helpful. Approved refunds are returned to your original payment method within 5–10 business days after we receive returned items (if applicable) or approve the claim."
+        ]
+      },
+      {
+        "title": "Cancellations",
+        "blocks": [
+          "Orders may be cancelled before they ship. Once an order has shipped, our standard return and refund rules apply."
+        ]
+      }
+    ],
+    "updated": "Last updated: July 26, 2026. Questions? Contact us."
+  },
+  "/shipping-policy": {
+    "title": "Shipping Policy",
+    "subtitle": "Delivery times, costs, and what to expect when your crate ships.",
+    "sections": [
+      {
+        "title": "Processing time",
+        "blocks": [
+          "Orders are typically processed within 1–3 business days after payment is confirmed. During peak seasons or promotions, processing may take slightly longer."
+        ]
+      },
+      {
+        "title": "Shipping rates & regions",
+        "blocks": [
+          "Shipping is calculated at checkout based on your delivery address and order weight. We currently ship within the United States; international shipping may be added in the future.",
+          "Promotional free-shipping offers, when available, will be shown on the site or in your cart."
+        ]
+      },
+      {
+        "title": "Carriers & tracking",
+        "blocks": [
+          "We use major carriers such as USPS, UPS, and FedEx depending on package size and destination. When your order ships, you will receive a confirmation email with tracking information when available."
+        ]
+      },
+      {
+        "title": "Damaged or lost packages",
+        "blocks": [
+          "If your package arrives damaged or is lost in transit, contact us within 7 days of the delivery date (or expected delivery date) at contact@exoticsnackscrate.com with your order number and photos if applicable. We will work with you on a replacement or refund as described in our Refund Policy."
+        ]
+      }
+    ],
+    "updated": "Last updated: July 26, 2026. Questions? Contact us."
+  },
+  "/terms-of-service": {
+    "title": "Terms of Service",
+    "subtitle": "Rules for using the Exotic Snacks Crate website and placing orders.",
+    "sections": [
+      {
+        "title": "Using our site",
+        "blocks": [
+          "By accessing exotic-snacks-crate.com and placing orders, you agree to these terms. You must be at least 18 years old (or the age of majority in your state) to purchase from us.",
+          "You are responsible for keeping your account credentials secure and for activity under your account."
+        ]
+      },
+      {
+        "title": "Products & pricing",
+        "blocks": [
+          "We strive to display accurate descriptions and images. Prices and availability may change without notice. We reserve the right to limit quantities or refuse orders that appear fraudulent or erroneous."
+        ]
+      },
+      {
+        "title": "Payment",
+        "blocks": [
+          "Payments are processed securely through Stripe. By submitting payment, you authorize us to charge the total shown at checkout, including applicable taxes and shipping."
+        ]
+      },
+      {
+        "title": "Limitation of liability",
+        "blocks": [
+          "To the fullest extent permitted by law, Exotic Snacks Crate is not liable for indirect or consequential damages arising from use of the site or products. Our total liability for any claim related to an order is limited to the amount you paid for that order."
+        ]
+      },
+      {
+        "title": "Changes",
+        "blocks": [
+          "We may update these terms periodically. Continued use of the site after changes constitutes acceptance of the updated terms."
+        ]
+      }
+    ],
+    "updated": "Last updated: July 26, 2026. Questions? Contact us."
+  },
+  "/about": {
+    "title": "About Us",
+    "subtitle": "Curating rare snacks and drinks from around the world.",
+    "sections": [
+      {
+        "title": "Our mission",
+        "blocks": [
+          "Exotic Snacks Crate brings hard-to-find treats to snack lovers across the United States. From limited-edition chips and international sodas to mystery boxes packed with surprises, we hunt down flavors you will not find at ordinary grocery stores."
+        ]
+      },
+      {
+        "title": "What we offer",
+        "blocks": [
+          "Shop by collection—chips, drinks, cookies, chocolate, and more—or grab a mystery box for a curated adventure. New products are added regularly as we discover fresh imports and seasonal drops."
+        ]
+      },
+      {
+        "title": "Quality & sourcing",
+        "blocks": [
+          "We work with trusted suppliers and inspect inventory on arrival. Product descriptions include origin and weight details whenever available so you know exactly what you are ordering."
+        ]
+      },
+      {
+        "title": "Stay connected",
+        "blocks": [
+          "Sign up for our newsletter in the footer for drops and deals, or follow our journey as we expand collections and store locations."
+        ]
+      }
+    ],
+    "updated": "Last updated: July 26, 2026. Questions? Contact us."
+  },
+  "/contact": {
+    "title": "Contact Information",
+    "subtitle": "Reach our team for orders, product questions, or partnerships.",
+    "sections": [
+      {
+        "title": "Customer support",
+        "blocks": [
+          "Email: contact@exoticsnackscrate.com",
+          "We aim to respond within 1–2 business days. Please include your order number for faster help with shipments or refunds."
+        ]
+      },
+      {
+        "title": "Business hours",
+        "blocks": [
+          "Online orders can be placed 24/7. Support and warehouse operations are generally Monday–Friday, 9:00 AM – 5:00 PM Eastern Time, excluding major U.S. holidays."
+        ]
+      },
+      {
+        "title": "Wholesale & partnerships",
+        "blocks": [
+          "For wholesale inquiries or brand partnerships, email contact@exoticsnackscrate.com with “Wholesale” or “Partnership” in the subject line."
+        ]
+      }
+    ],
+    "updated": "Last updated: July 26, 2026. Questions? Contact us."
+  }
+}

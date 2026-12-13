@@ -1,0 +1,970 @@
+{
+  "categories": [
+    {
+      "id": "chips",
+      "name": "Chips",
+      "hasBanner": true
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "hasBanner": true
+    },
+    {
+      "id": "kit-kat",
+      "name": "Kit Kat",
+      "hasBanner": false
+    },
+    {
+      "id": "oreo",
+      "name": "Oreo",
+      "hasBanner": true
+    },
+    {
+      "id": "pickle-kits",
+      "name": "Pickle Kits",
+      "hasBanner": false
+    },
+    {
+      "id": "pocky",
+      "name": "Pocky",
+      "hasBanner": false
+    },
+    {
+      "id": "pringles",
+      "name": "Pringles",
+      "hasBanner": true
+    }
+  ],
+  "products": [
+    {
+      "slug": "extreme-sour",
+      "name": "EXTREME SOUR",
+      "category": "pickle-kits",
+      "price": 19.99,
+      "sale": 17.99,
+      "stock": 12
+    },
+    {
+      "slug": "exotic",
+      "name": "EXOTIC",
+      "category": "pickle-kits",
+      "price": 19.99,
+      "sale": 17.99,
+      "stock": 12
+    },
+    {
+      "slug": "basic-refreshing-chamoy",
+      "name": "Basic Refreshing Chamoy",
+      "category": "pickle-kits",
+      "price": 19.99,
+      "sale": 17.99,
+      "stock": 12
+    },
+    {
+      "slug": "cotton-candy",
+      "name": "Cotton Candy",
+      "category": "pickle-kits",
+      "price": 19.99,
+      "sale": 17.99,
+      "stock": 12
+    },
+    {
+      "slug": "pro-refreshing-chamoy",
+      "name": "PRO REFRESHING CHAMOY",
+      "category": "pickle-kits",
+      "price": 19.99,
+      "sale": 17.99,
+      "stock": 12
+    },
+    {
+      "slug": "spicy-pickle-kit",
+      "name": "SPICY PICKLE KIT",
+      "category": "pickle-kits",
+      "price": 19.99,
+      "sale": 17.99,
+      "stock": 12
+    },
+    {
+      "slug": "blue-tsunami",
+      "name": "Blue Tsunami",
+      "category": "pickle-kits",
+      "price": 19.99,
+      "sale": 17.99,
+      "stock": 12
+    },
+    {
+      "slug": "kitkat-chunky-rolo",
+      "name": "Kitkat CHUNKY ROLO",
+      "category": "kit-kat",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "kitkat-cotton-candy",
+      "name": "Kitkat Cotton candy",
+      "category": "kit-kat",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 10
+    },
+    {
+      "slug": "kitkat-sweet-matcha",
+      "name": "Kitkat sweet matcha",
+      "category": "kit-kat",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 11
+    },
+    {
+      "slug": "kitkat-cookie-dough",
+      "name": "Kitkat COOKIE DOUGH",
+      "category": "kit-kat",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "kitkat-cookie-n-creme",
+      "name": "Kitkat COOKIE N CREME",
+      "category": "kit-kat",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "kitkat-the-villain",
+      "name": "Kitkat THE VILLAIN",
+      "category": "kit-kat",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "kitkat-phantom-fingers",
+      "name": "Kitkat PHANTOM FINGERS",
+      "category": "kit-kat",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "kitkat-latte",
+      "name": "Kitkat latte",
+      "category": "kit-kat",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "kit-kat-milky-bar",
+      "name": "Kit Kat Milky Bar",
+      "category": "kit-kat",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pepero-pocky-snow-almond",
+      "name": "Pepero pocky snow almond",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 11
+    },
+    {
+      "slug": "pocky-chocolate",
+      "name": "Pocky Chocolate",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pocky-matcha",
+      "name": "Pocky Matcha",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 11
+    },
+    {
+      "slug": "pocky-almond-crush",
+      "name": "Pocky Almond Crush",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pocky-peanut-butter",
+      "name": "Pocky Peanut Butter",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pocky-strawberry",
+      "name": "Pocky Strawberry",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pocky-banana",
+      "name": "Pocky Banana",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pocky-dark-double-dipped-chocolate",
+      "name": "Pocky dark double dipped chocolate",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pocky-mint",
+      "name": "Pocky Mint",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pocky-cocoa-nibs",
+      "name": "Pocky cocoa nibs",
+      "category": "pocky",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-double-mint-flavor",
+      "name": "Oreo Double Mint Flavor",
+      "category": "oreo",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-strawberry-cheesecake-flavor",
+      "name": "Oreo Strawberry cheesecake flavor",
+      "category": "oreo",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-ice-cream-matcha-flavor",
+      "name": "Oreo Ice Cream Matcha Flavor",
+      "category": "oreo",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-birthday-cake-flavor",
+      "name": "Oreo Birthday Cake Flavor",
+      "category": "oreo",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-vanilla-latte-flavor",
+      "name": "Oreo Vanilla Latte Flavor",
+      "category": "oreo",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-remix-raspberry-vanilla-flavor",
+      "name": "Oreo Remix (Raspberry & Vanilla Flavor )",
+      "category": "oreo",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-remix-tiramisu-vanilla-flavor",
+      "name": "Oreo Remix (Tiramisu & Vanilla Flavor )",
+      "category": "oreo",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-sour-patch-kids",
+      "name": "Oreo Sour Patch kids",
+      "category": "oreo",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-choc-o-brownie-flavor",
+      "name": "Oreo Choc'O Brownie Flavor",
+      "category": "oreo",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-cinnanmon-flavor",
+      "name": "Oreo Cinnanmon Flavor",
+      "category": "oreo",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-blueberry-and-raspberry-flavor",
+      "name": "Oreo Blueberry and Raspberry Flavor",
+      "category": "oreo",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-grape-peach-flavor",
+      "name": "Oreo Grape & Peach Flavor",
+      "category": "oreo",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 10
+    },
+    {
+      "slug": "oreo-strawberry-flavor",
+      "name": "Oreo Strawberry Flavor",
+      "category": "oreo",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-peach-flavor",
+      "name": "Oreo Peach Flavor",
+      "category": "oreo",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-savory-mushroom-flavor",
+      "name": "Oreo Savory Mushroom flavor",
+      "category": "oreo",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-pistachio-cheese-flavor",
+      "name": "Oreo Pistachio & Cheese Flavor",
+      "category": "oreo",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "oreo-cheese-flavor",
+      "name": "Oreo Cheese Flavor",
+      "category": "oreo",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-hot-blazin-chicken-flavor",
+      "name": "Pringles Hot Blazin Chicken flavor",
+      "category": "pringles",
+      "price": 12.99,
+      "sale": 10.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-stranger-things-upside-down-bacon",
+      "name": "Pringles Stranger Things Upside Down Bacon",
+      "category": "pringles",
+      "price": 12.99,
+      "sale": 10.99,
+      "stock": 11
+    },
+    {
+      "slug": "pringles-stranger-things-upside-down-steak",
+      "name": "Pringles Stranger Things Upside Down Steak",
+      "category": "pringles",
+      "price": 12.99,
+      "sale": 10.99,
+      "stock": 11
+    },
+    {
+      "slug": "pringles-burger-king-flame-grilled-steak-flavor",
+      "name": "Pringles Burger King Flame Grilled Steak Flavor",
+      "category": "pringles",
+      "price": 12.99,
+      "sale": 10.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-burger-king-bacon-double-cheese-xl-flavor",
+      "name": "Pringles Burger King Bacon Double Cheese XL Flavor",
+      "category": "pringles",
+      "price": 12.99,
+      "sale": 10.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-burger-king-chicken-royale",
+      "name": "Pringles Burger King Chicken Royale",
+      "category": "pringles",
+      "price": 12.99,
+      "sale": 10.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-chile-lime-flavor",
+      "name": "Pringles Chile & Lime Flavor",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-mexican-street-corn-flavor",
+      "name": "Pringles Mexican Street Corn Flavor",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-all-dressed-flavor",
+      "name": "Pringles All Dressed Flavor",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-passport-thai-style-green-curry-flavor",
+      "name": "Pringles Passport Thai Style Green Curry Flavor",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-ketchup",
+      "name": "Pringles Ketchup",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-buffalo-ranch",
+      "name": "Pringles Buffalo Ranch",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-passport-chinese-style-sweet-sticky-wings",
+      "name": "Pringles Passport Chinese Style Sweet & Sticky Wings",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-street-taco",
+      "name": "Pringles Street Taco",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-spicy-hot-pot",
+      "name": "Pringles Spicy Hot Pot",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-ketchup-flavor",
+      "name": "Pringles Ketchup Flavor",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-sweet-chilli-sauce-flavor",
+      "name": "Pringles Sweet Chilli Sauce Flavor",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-masala-flavor",
+      "name": "Pringles Masala Flavor",
+      "category": "pringles",
+      "price": 11.99,
+      "sale": 9.99,
+      "stock": 12
+    },
+    {
+      "slug": "pringles-flamin-cheese-flavor",
+      "name": "Pringles Flamin Cheese flavor",
+      "category": "pringles",
+      "price": 12.99,
+      "sale": 10.99,
+      "stock": 12
+    },
+    {
+      "slug": "monster-3x-energy",
+      "name": "Monster 3X Energy",
+      "category": "drinks",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "monster-mixxd-punch",
+      "name": "Monster MIXXD Punch",
+      "category": "drinks",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "monster-full-throttle-zero-sugar",
+      "name": "Monster Full Throttle Zero Sugar",
+      "category": "drinks",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "monster-pipeline-punch",
+      "name": "Monster Pipeline Punch",
+      "category": "drinks",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "monster-ripper-juiced",
+      "name": "Monster Ripper Juiced",
+      "category": "drinks",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "monster-nitro-cosmic-peach",
+      "name": "Monster Nitro Cosmic Peach",
+      "category": "drinks",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "monster-vr-46-the-doctor-zero-sugar",
+      "name": "Monster VR 46 THE DOCTOR Zero Sugar",
+      "category": "drinks",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "monster-vr-46-the-doctor",
+      "name": "Monster VR 46 THE DOCTOR",
+      "category": "drinks",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "monster-ultra-citra-zero-sugar",
+      "name": "Monster ultra citra zero sugar",
+      "category": "drinks",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "yoghurt-drink-strawberry-flavor",
+      "name": "Yoghurt Drink Strawberry Flavor",
+      "category": "drinks",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "yoghurt-drink-mango-flavor",
+      "name": "Yoghurt Drink Mango Flavor",
+      "category": "drinks",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "7up-low-sugar-salted-lemon",
+      "name": "7up Low sugar salted Lemon",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "7up-lemon",
+      "name": "7up Lemon",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "air-heads-soda-blue-raspberry",
+      "name": "AIR HEADS soda Blue Raspberry",
+      "category": "drinks",
+      "price": 6.49,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "air-heads-soda-strawberry",
+      "name": "AIR HEADS soda STRAWBERRY",
+      "category": "drinks",
+      "price": 6.49,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "snickers-flavored-reduced-fat-chocolate-milk",
+      "name": "SNICKERS Flavored Reduced Fat CHOCOLATE MILK",
+      "category": "drinks",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "milky-way-reduced-fat-chocolate-milk",
+      "name": "MILKY WAY Reduced Fat CHOCOLATE MILK",
+      "category": "drinks",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "twix-reduced-fat-chocolate-milk",
+      "name": "Twix Reduced Fat Chocolate Milk",
+      "category": "drinks",
+      "price": 8.99,
+      "sale": 7.99,
+      "stock": 12
+    },
+    {
+      "slug": "pepsi-peach",
+      "name": "Pepsi Peach",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 10
+    },
+    {
+      "slug": "pepsi-cola-zero-sugar",
+      "name": "Pepsi Cola Zero Sugar",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pepsi-lime-zero-sugar",
+      "name": "Pepsi Lime Zero Sugar",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "pepsi-bamboo-yuzu",
+      "name": "Pepsi Bamboo Yuzu",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "pepsi-osmnathus",
+      "name": "Pepsi Osmnathus",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "sprite-raspberry-lemon-zero-sugar",
+      "name": "Sprite Raspberry lemon Zero Sugar",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "dr-pepper-cherry-crush",
+      "name": "Dr Pepper Cherry Crush",
+      "category": "drinks",
+      "price": 6.49,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "dr-pepper-cream-swirl",
+      "name": "Dr Pepper Cream Swirl",
+      "category": "drinks",
+      "price": 6.49,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "mirinda-orange",
+      "name": "Mirinda Orange",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "mirinda-baifeng-peach",
+      "name": "Mirinda Baifeng Peach",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "mirinda-watermlon",
+      "name": "Mirinda Watermlon",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "warheads-sour-blue-raspberry",
+      "name": "Warheads sour Blue Raspberry",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "fanta-grape",
+      "name": "Fanta Grape",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "canada-dry-black-cherry",
+      "name": "Canada Dry Black Cherry",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "canada-dry-peach-mango",
+      "name": "Canada Dry Peach Mango",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "canada-dry-peach-mango-zero-sugar",
+      "name": "Canada Dry Peach Mango zero sugar",
+      "category": "drinks",
+      "price": 6.49,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "fanta-lime",
+      "name": "Fanta Lime",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "mountain-dew-trolli-cherry-lemon",
+      "name": "Mountain Dew Trolli Cherry lemon",
+      "category": "drinks",
+      "price": 6.49,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "coke-strawberry",
+      "name": "Coke Strawberry",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "fanta-orange",
+      "name": "Fanta Orange",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "fanta-greenapple",
+      "name": "Fanta Greenapple",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "watermelon",
+      "name": "Watermelon",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "fanta-tropical",
+      "name": "Fanta Tropical",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "fanta-pineapple",
+      "name": "Fanta Pineapple",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "fanta-lychee",
+      "name": "Fanta lychee",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "fanta-peach",
+      "name": "Fanta Peach",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "canadian-crush-pink-cream-soda",
+      "name": "Canadian Crush Pink Cream Soda",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "crush-cream-soda-mousse-clear-canadian-soda",
+      "name": "Crush Cream Soda Mousse Clear Canadian Soda",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "crush-blue-raspberry",
+      "name": "Crush Blue Raspberry",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "dr-pepper-vanilla-float-btl",
+      "name": "Dr Pepper Vanilla Float Btl",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 12
+    },
+    {
+      "slug": "mountian-dew-pitch-black",
+      "name": "Mountian Dew Pitch Black",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "mountian-dew-super-nova",
+      "name": "Mountian Dew Super Nova",
+      "category": "drinks",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "mountian-dew-summer-freeze",
+      "name": "Mountian Dew Summer Freeze",
+      "category": "drinks",
+      "price": 9.99,
+      "sale": 8.99,
+      "stock": 12
+    },
+    {
+      "slug": "fanta-jasmine-peach",
+      "name": "Fanta Jasmine Peach",
+      "category": "drinks",
+      "price": 7.99,
+      "sale": 6.99,
+      "stock": 11
+    },
+    {
+      "slug": "dr-pepper-vanilla-float",
+      "name": "Dr.pepper Vanilla float",
+      "category": "drinks",
+      "price": 6.99,
+      "sale": 5.99,
+      "stock": 12
+    },
+    {
+      "slug": "lays-kobe-beef",
+      "name": "Lays Kobe Beef",
+      "category": "chips",
+      "price": 7.99,
+      "sale": 6.99,
+      "description": "Experience the rich and savory taste of premium Kobe-style steak in every bite. These thick-cut potato chips combine a bold beef flavor with a satisfying crunch, creating a unique snacking experience inspired by Japanese cuisine.",
+      "stock": 24
+    }
+  ]
+}
