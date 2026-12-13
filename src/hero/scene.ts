@@ -99,7 +99,7 @@ export async function mountCrateScene(
     const texture = new Texture(bitmap)
     texture.flipY = false
     texture.colorSpace = SRGBColorSpace
-    texture.anisotropy = 2
+    texture.anisotropy = size === 'mobile' ? 1 : 2
     texture.needsUpdate = true
     textures.push(texture)
     return { texture, aspect: bitmap.width / bitmap.height }
@@ -197,7 +197,9 @@ export async function mountCrateScene(
     const nextHeight = stage.clientHeight
     if (!nextWidth || !nextHeight) return
 
-    const dpr = Math.min(devicePixelRatio, size === 'desktop' ? 1.55 : 1.25, 1250 / nextWidth, 870 / nextHeight)
+    const dpr = size === 'mobile'
+      ? Math.min(devicePixelRatio, 1.2, 900 / nextWidth, 650 / nextHeight)
+      : Math.min(devicePixelRatio, size === 'desktop' ? 1.55 : 1.25, 1250 / nextWidth, 870 / nextHeight)
     if (nextWidth !== width || nextHeight !== height || ratio !== dpr) {
       width = nextWidth
       height = nextHeight

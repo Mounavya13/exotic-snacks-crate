@@ -5,6 +5,7 @@ import { activeCaptionIndex } from './hero/choreography'
 import type { mountCrateScene } from './hero/scene'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 type CrateScene = NonNullable<Awaited<ReturnType<typeof mountCrateScene>>>
 
@@ -124,8 +125,17 @@ export function startMotion(root: HTMLElement) {
       ScrollTrigger.refresh()
     }
 
+    function syncViewportVisible() {
+      const rect = hero.getBoundingClientRect()
+      if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        visible = true
+      }
+      return visible
+    }
+
     function requestScene() {
-      if (requested || !visible || controller.signal.aborted) return
+      if (requested || controller.signal.aborted) return
+      if (!visible && !syncViewportVisible()) return
       requested = true
       void import('./hero/scene').then(async ({ mountCrateScene }) => {
         if (controller.signal.aborted) return
@@ -133,7 +143,7 @@ export function startMotion(root: HTMLElement) {
         if (controller.signal.aborted) { result?.dispose(); return }
         if (!result) { fallback('WebGL context unavailable'); return }
         scene = result
-        scene.setVisible(visible)
+        scene.setVisible(syncViewportVisible())
         const p = timeline?.progress() ?? 0
         scene.seek(p)
         syncStageMix(p)
@@ -148,12 +158,18 @@ export function startMotion(root: HTMLElement) {
       scene?.setVisible(visible)
       if (visible && !requested && idle === undefined) {
         idle = window.requestIdleCallback
-          ? window.requestIdleCallback(() => { idle = undefined; requestScene() }, { timeout: 420 })
-          : window.setTimeout(() => { idle = undefined; requestScene() }, 24)
+          ? window.requestIdleCallback(() => { idle = undefined; requestScene() }, { timeout: 220 })
+          : window.setTimeout(() => { idle = undefined; requestScene() }, 16)
       }
     })
     observer.observe(hero)
+    if (syncViewportVisible() && !requested) {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(() => { idle = undefined; requestScene() }, { timeout: 180 })
+        : window.setTimeout(() => { idle = undefined; requestScene() }, 16)
+    }
     window.addEventListener('scroll', requestScene, { passive: true })
+    window.addEventListener('touchstart', requestScene, { passive: true })
     const refresh = requestAnimationFrame(() => ScrollTrigger.refresh())
     void document.fonts?.ready.then(() => { if (!controller.signal.aborted) ScrollTrigger.refresh() })
 
@@ -175,6 +191,7 @@ export function startMotion(root: HTMLElement) {
       }
       observer.disconnect()
       window.removeEventListener('scroll', requestScene)
+      window.removeEventListener('touchstart', requestScene)
       fallback2DMotion?.revert()
       heroMotion.revert()
       scene?.dispose()
