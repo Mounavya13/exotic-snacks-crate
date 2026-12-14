@@ -2,12 +2,76 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Boxes, Sparkle } from 'lucide-react'
 import { Link } from 'react-router'
 import { categories, categoryArtwork, categoryFor, productImage, products, productsBySlug } from '../data/catalog'
-import type { CollectionId } from '../data/catalog'
+import type { CollectionId, Product } from '../data/catalog'
 import { getMotionState } from '../motionPreference'
 import { ProductCard } from './ProductCard'
 
+function HoverCollectionProduct({ product, index, activeIndex, onActivate }: {
+  product: Product
+  index: number
+  activeIndex: number | null
+  onActivate: (index: number | null) => void
+}) {
+  const [videoReady, setVideoReady] = useState(false)
+  const container = useRef<HTMLDivElement>(null)
+  const active = activeIndex === index
+  const isBottle = product.category === 'drinks' && product.slug !== 'mountain-dew-trolli-cherry-lemon'
+  const shifted = activeIndex !== null && !active
+  const classes = [
+    'feature-product',
+    `feature-product--${index}`,
+    active ? 'is-active' : '',
+    shifted && index < activeIndex! ? 'is-shifted-left' : '',
+    shifted && index > activeIndex! ? 'is-shifted-right' : '',
+  ].filter(Boolean).join(' ')
+
+  useEffect(() => { if (!active) setVideoReady(false) }, [active])
+
+  useEffect(() => {
+    if (product.category !== 'drinks') return
+    const element = container.current!
+    const image = element.querySelector('picture img') as HTMLImageElement
+    // Effects use the contained photograph, not its larger layout box.
+    const measure = () => {
+      if (!image.naturalWidth) return
+      const scale = Math.min(element.clientWidth / image.naturalWidth, element.clientHeight / image.naturalHeight)
+      const width = image.naturalWidth * scale
+      const height = image.naturalHeight * scale
+      element.style.setProperty('--photo-width', `${width}px`)
+      element.style.setProperty('--photo-height', `${height}px`)
+      element.style.setProperty('--photo-left', `${(element.clientWidth - width) / 2}px`)
+      element.style.setProperty('--photo-top', `${(element.clientHeight - height) / 2}px`)
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    image.addEventListener('load', measure)
+    measure()
+    return () => { observer.disconnect(); image.removeEventListener('load', measure) }
+  }, [product.category])
+
+  return <div ref={container} className={classes} tabIndex={0} data-product={product.slug} data-hover-video={`${product.slug}-hover`}
+    onMouseEnter={() => onActivate(index)}
+    onFocus={() => onActivate(index)}
+    onBlur={() => onActivate(null)}>
+    {product.category === 'chips' ? <img className="chips-bag-closed" src="/rebuild-media/images/lays-closed-cutout.webp" alt={product.name} width="700" height="1000" /> : <picture>
+      <source media="(max-width: 700px)" srcSet={`${productImage(product.slug, 240)} 1x, ${productImage(product.slug, 360)} 2x`} />
+      <img src={productImage(product.slug, 360)} srcSet={`${productImage(product.slug, 360)} 1x, ${productImage(product.slug, 640)} 2x`}
+        width="320" height="320" alt={product.name} loading="lazy" decoding="async" />
+    </picture>}
+    {product.category === 'drinks' && !isBottle && <span className="drink-opening" aria-hidden="true" />}
+    {product.category === 'chips' && <img className="chips-bag-open" src="/rebuild-media/images/lays-open-cutout.webp" alt="" aria-hidden="true" decoding="sync" />}
+    {product.category !== 'chips' && <img className={`product-opened product-opened--${product.category}${isBottle ? ' product-opened--bottle' : ''}`} src={`/rebuild-media/images/${product.slug}-${isBottle || ['pringles', 'oreo', 'pickle-kits'].includes(product.category) ? 'opened' : 'isolated'}.webp`} alt="" aria-hidden="true" decoding="sync" />}
+    {active && product.category !== 'chips' && <video className={`feature-product-video${videoReady ? ' is-ready' : ''}`} muted playsInline autoPlay preload="auto"
+      aria-hidden="true" onCanPlay={() => setVideoReady(true)} onError={() => setVideoReady(false)}>
+      <source src={`/rebuild-media/videos/${product.slug}-hover.webm`} type="video/webm" />
+      <source src={`/rebuild-media/videos/${product.slug}-hover.mp4`} type="video/mp4" />
+    </video>}
+  </div>
+}
+
 export function CollectionDiscovery() {
   const [selection, setSelection] = useState<CollectionId>('drinks')
+  const [activeProduct, setActiveProduct] = useState<number | null>(null)
   const category = categoryFor(selection)
   const artwork = categoryArtwork[selection]
   const focusProducts = artwork.products.map((slug) => productsBySlug.get(slug)!)
@@ -23,7 +87,7 @@ export function CollectionDiscovery() {
       </div>
       <div className="collection-controls" role="group" aria-label="Choose a collection">
         {categories.map(({ id, name }) => <button type="button" key={id} aria-pressed={selection === id}
-          aria-controls="collection-preview" onClick={() => setSelection(id)}>{name}</button>)}
+          aria-controls="collection-preview" onClick={() => { setSelection(id); setActiveProduct(null) }}>{name}</button>)}
       </div>
       <div id="collection-preview">
         <article key={selection} className={`collection-feature tone--${artwork.color}`}>
@@ -31,15 +95,14 @@ export function CollectionDiscovery() {
             <h3 className="display">{category.name}</h3>
             <Link className="button button--ink" to={`/collections/${selection}`}>Shop {category.name} <ArrowUpRight size={17} /></Link>
           </div>
-          <div className={`feature-art feature-art--${selection}${focusProducts.length === 1 ? ' feature-art--single' : ''}`}>
+          <div className={`feature-art feature-art--${selection}${focusProducts.length === 1 ? ' feature-art--single' : ''}`}
+            data-active-product={activeProduct ?? undefined}
+            onMouseLeave={() => setActiveProduct(null)}>
             <div className="feature-ring feature-ring--outer" aria-hidden="true"/>
             <div className="feature-ring feature-ring--inner" aria-hidden="true"/>
             <Sparkle className="feature-sparkle" size={34} aria-hidden="true"/>
-            {focusProducts.map((product, index) => <picture key={product.slug} className={`feature-product feature-product--${index}`}>
-              <source media="(max-width: 700px)" srcSet={`${productImage(product.slug, 240)} 1x, ${productImage(product.slug, 360)} 2x`} />
-              <img src={productImage(product.slug, 360)} srcSet={`${productImage(product.slug, 360)} 1x, ${productImage(product.slug, 640)} 2x`}
-                width="320" height="320" alt={product.name} loading="lazy" decoding="async" />
-            </picture>)}
+            {focusProducts.map((product, index) => <HoverCollectionProduct key={product.slug} product={product} index={index}
+              activeIndex={activeProduct} onActivate={setActiveProduct} />)}
           </div>
         </article>
       </div>

@@ -31,7 +31,7 @@ export function getMotionState(): MotionState {
   return {
     osReduced,
     pausedByUser,
-    effectiveReduced: pausedByUser,
+    effectiveReduced: osReduced || pausedByUser,
   }
 }
 

@@ -216,3 +216,66 @@ test('automated accessibility checks on the landing page and mobile menus', asyn
   expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([])
 })
 
+test('featured products reveal contents on focus and restore the original layout', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#collections').scrollIntoViewIfNeeded()
+
+  for (const collection of ['Chips', 'Drinks', 'Kit Kat', 'Oreo', 'Pickle Kits', 'Pocky', 'Pringles']) {
+    await page.getByRole('button', { name: collection, exact: true }).click()
+    const products = page.locator('#collection-preview .feature-product')
+    await expect(products.first()).toBeVisible()
+    const count = await products.count()
+    expect(count).toBeGreaterThan(0)
+    for (let index = 0; index < count; index += 1) {
+      const product = products.nth(index)
+      await product.focus()
+      await expect(product).toHaveClass(/is-active/)
+      const overlay = product.locator(collection === 'Chips' ? '.chips-bag-open' : '.product-opened')
+      await expect(overlay).toHaveCSS('opacity', '1')
+      expect(await overlay.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
+      if (!['Chips', 'Oreo', 'Pickle Kits'].includes(collection)) await expect(product.locator('picture')).toHaveCSS('opacity', '1')
+      if (['Oreo', 'Pickle Kits'].includes(collection)) await expect(product.locator('picture')).toHaveCSS('opacity', '0')
+    }
+  }
+
+  await page.getByRole('button', { name: 'Pringles', exact: true }).click()
+  const products = page.locator('#collection-preview .feature-product')
+  await expect(products).toHaveCount(3)
+  await expect(page.locator('.feature-product-video')).toHaveCount(0)
+
+  await products.first().hover()
+  await expect(products.first()).toHaveClass(/is-active/)
+  await expect(products.nth(1)).toHaveClass(/is-shifted-right/)
+  await expect(products.nth(2)).toHaveClass(/is-shifted-right/)
+  await expect(products.first().locator('.feature-product-video')).toHaveCount(1)
+
+  await page.locator('#collection-preview .feature-copy').hover()
+  await expect(products.first()).not.toHaveClass(/is-active/)
+  await expect(products.nth(1)).not.toHaveClass(/is-shifted-right/)
+  await expect(page.locator('.feature-product-video')).toHaveCount(0)
+})
+
+test('drink openings and splashes stay inside the stage after resizing', async ({ page }) => {
+  await page.goto('/')
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.locator('#collections').scrollIntoViewIfNeeded()
+    await page.getByRole('button', { name: 'Drinks', exact: true }).click()
+    const drinks = page.locator('.feature-art--drinks .feature-product')
+    for (let index = 0; index < 3; index += 1) {
+      const drink = drinks.nth(index)
+      await drink.focus()
+      await expect(drink.locator('.product-opened')).toHaveCSS('opacity', '1')
+      await expect.poll(() => drink.evaluate((element) => {
+        const stage = element.closest('.collection-feature')!.getBoundingClientRect()
+        const image = element.querySelector('.product-opened') as HTMLImageElement
+        const splash = image.getBoundingClientRect()
+        return image.complete && image.naturalWidth > 0 && splash.left >= stage.left && splash.right <= stage.right && splash.top >= stage.top && splash.bottom <= stage.bottom
+      })).toBe(true)
+    }
+    await page.locator('#collection-preview .feature-copy a').focus()
+    await expect(page.locator('.feature-product.is-active')).toHaveCount(0)
+    await expect(drinks.first().locator('.product-opened')).toHaveCSS('opacity', '0')
+  }
+})
+
